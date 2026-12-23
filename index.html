@@ -640,6 +640,13 @@ img[hidden]{display:none!important}
 .case-point-group>b{font:650 10px/1.4 var(--display);color:#c8dcf5;letter-spacing:.01em;margin-bottom:1px}
 @media(max-width:560px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.flow-arrow{display:none}.flow-step:last-child:nth-child(odd){grid-column:1/-1}}
 
+
+/* Live, shared site-visit counter */
+.visit-counter{display:inline-flex!important;align-items:center;gap:7px;padding:3px 8px;border:1px solid rgba(120,181,255,.28);border-radius:7px;background:rgba(38,99,235,.08);color:#b8d7ff!important;line-height:1;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.visit-counter:hover{border-color:rgba(120,181,255,.68);background:rgba(38,99,235,.15);transform:translateY(-1px)}
+.visit-eye{font-size:12px;color:#78b5ff;line-height:1}
+.visit-counter-badge{display:block;width:auto;height:18px;max-width:132px;object-fit:contain;border:0}
+@media(max-width:760px){.visit-counter{align-self:flex-start}.visit-counter-badge{height:18px}}
 </style>
 </head>
 <body>
@@ -864,7 +871,7 @@ img[hidden]{display:none!important}
  </div>
 </section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> AKHIL JAIN · DEVOPS &amp; CLOUD PLATFORM ENGINEER</span><span class="footer-links"><a href="mailto:akhiljain26845@gmail.com">EMAIL</a><a href="https://www.linkedin.com/in/akhil-jain-83444b106" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="https://github.com/akhiljain26845" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="#home">BACK TO TOP ↑</a></span></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> AKHIL JAIN · DEVOPS &amp; CLOUD PLATFORM ENGINEER</span><span class="footer-links"><a href="mailto:akhiljain26845@gmail.com">EMAIL</a><a href="https://www.linkedin.com/in/akhil-jain-83444b106" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="https://github.com/akhiljain26845" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="visit-counter" href="https://hits.sh/akhiljain26845-portfolio/" target="_blank" rel="noopener noreferrer" aria-label="Open website visit statistics"><span class="visit-eye" aria-hidden="true">◉</span><img class="visit-counter-badge" id="siteVisitBadge" alt="Total website visits" width="116" height="20" loading="eager" decoding="async"></a><a href="#home">BACK TO TOP ↑</a></span></div></footer>
 
 <script>
 const caseData={
@@ -895,7 +902,7 @@ menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}));
 // Keep logo slots polished if an optional third-party logo CDN is unavailable.
 const logoInitials={"AWS":"AWS","Google Cloud":"GC","Kubernetes":"K8S","Terraform":"TF","Jenkins":"JK","ArgoCD":"AR","Datadog":"DD","Azure · exposure":"AZ","Packer":"PK","Docker":"DK","Helm":"HM","Kustomize":"KS","EKS":"EKS","GKE":"GKE","GitHub Actions":"GH","GitLab CI/CD":"GL","CircleCI":"CC","Ansible / AAP":"AAP","Python":"PY","Shell":"SH","Grafana":"GF","Prometheus":"PM","OpenTelemetry":"OT","New Relic":"NR","GitLab":"GL","Microsoft":"MS"};
-document.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{
+document.querySelectorAll("img:not(.visit-counter-badge)").forEach(img=>img.addEventListener("error",()=>{
  const holder=img.parentElement, label=(img.alt||holder.textContent||"").trim().replace(/\s+/g," ");
  img.hidden=true;img.setAttribute("aria-hidden","true");
  if(holder&&!holder.querySelector(".image-fallback")){
@@ -905,6 +912,19 @@ document.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{
  }
 }));
 document.getElementById("year").textContent=new Date().getFullYear();
+// Shared visitor counter: each page load requests the live SVG badge.
+// A cache-busting query avoids reusing a previously cached counter image.
+const siteVisitBadge=document.getElementById("siteVisitBadge");
+if(siteVisitBadge){
+ const counterUrl=new URL("https://hits.sh/akhiljain26845-portfolio.svg");
+ counterUrl.searchParams.set("label","SITE VISITS");
+ counterUrl.searchParams.set("style","flat-square");
+ counterUrl.searchParams.set("color","#2563eb");
+ counterUrl.searchParams.set("labelColor","#0b1220");
+ counterUrl.searchParams.set("_",String(Date.now()));
+ siteVisitBadge.src=counterUrl.toString();
+ siteVisitBadge.addEventListener("error",()=>{siteVisitBadge.hidden=true;},{once:true});
+}
 const progress=document.getElementById("progress");
 function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"}
 addEventListener("scroll",updateProgress,{passive:true});updateProgress();
