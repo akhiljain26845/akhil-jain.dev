@@ -16,4 +16,4 @@ Professional links:
 - GitHub: https://github.com/akhiljain26845
 - LinkedIn: https://www.linkedin.com/in/akhil-jain-83444b106
 
-Visitor counter: the footer uses a privacy-friendly HITS badge. It counts total page hits (not unique people); the live statistics page is https://hits.sh/akhiljain26845-portfolio/.
+Visitor counter: the hero section displays a shared Hits badge for https://akhil-jain-dev.vercel.app. It increments page-hit requests (not unique people); statistics: https://hits.sh/akhil-jain-dev.vercel.app/.

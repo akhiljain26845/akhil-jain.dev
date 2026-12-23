@@ -641,12 +641,16 @@ img[hidden]{display:none!important}
 @media(max-width:560px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.flow-arrow{display:none}.flow-step:last-child:nth-child(odd){grid-column:1/-1}}
 
 
-/* Live, shared site-visit counter */
-.visit-counter{display:inline-flex!important;align-items:center;gap:7px;padding:3px 8px;border:1px solid rgba(120,181,255,.28);border-radius:7px;background:rgba(38,99,235,.08);color:#b8d7ff!important;line-height:1;transition:border-color .2s ease,background .2s ease,transform .2s ease}
-.visit-counter:hover{border-color:rgba(120,181,255,.68);background:rgba(38,99,235,.15);transform:translateY(-1px)}
+/* Shared live site-visit counter */
+.hero-visit-counter{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0 0 14px;padding:7px 10px;border:1px solid rgba(120,181,255,.3);border-radius:8px;background:rgba(38,99,235,.09);color:#d7e8ff!important;line-height:1;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.hero-visit-counter:hover{border-color:rgba(120,181,255,.72);background:rgba(38,99,235,.16);transform:translateY(-1px)}
 .visit-eye{font-size:12px;color:#78b5ff;line-height:1}
-.visit-counter-badge{display:block;width:auto;height:18px;max-width:132px;object-fit:contain;border:0}
-@media(max-width:760px){.visit-counter{align-self:flex-start}.visit-counter-badge{height:18px}}
+.visit-counter-label{font:600 9px/1.2 var(--mono);letter-spacing:.09em;color:#a9c9ef}
+.visit-counter-badge{display:block;width:auto;height:18px;max-width:132px;object-fit:contain;border:0;min-width:38px}
+.visit-counter-status{font:500 9px/1.2 var(--mono);color:#9fb6ce;letter-spacing:.03em}
+.visit-stats-link{color:#9ecbff!important;font:600 9px/1.2 var(--mono);letter-spacing:.07em;white-space:nowrap}
+.visit-stats-link:hover{color:#fff!important}
+@media(max-width:760px){.hero-visit-counter{margin-bottom:12px}.visit-counter-badge{height:18px}}
 </style>
 </head>
 <body>
@@ -665,6 +669,10 @@ img[hidden]{display:none!important}
  <div class="wrap hero-grid">
   <div class="hero-copy-column">
    <div class="availability"><i></i> OPEN TO SENIOR DEVOPS / PLATFORM CONVERSATIONS</div>
+   <a class="visit-counter hero-visit-counter" href="https://hits.sh/akhil-jain-dev.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open live website visit statistics">
+    <span class="visit-eye" aria-hidden="true">◉</span><span class="visit-counter-label">SITE VISITS</span>
+    <img class="visit-counter-badge" id="siteVisitBadge" alt="Total website visits" width="116" height="20" loading="eager" decoding="async">
+   </a>
    <h1>Akhil Jain<span>.</span></h1>
    <p class="role">Senior DevOps &amp; Cloud Platform Engineer</p>
    <p class="hero-copy">Senior DevOps and Cloud Infrastructure Engineer with 7+ years of experience across <strong>AWS, GCP, Kubernetes, Terraform and CI/CD engineering</strong>. I build governed cloud foundations, automate infrastructure and delivery workflows, and improve production reliability through observability and operational engineering.</p>
@@ -871,7 +879,7 @@ img[hidden]{display:none!important}
  </div>
 </section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> AKHIL JAIN · DEVOPS &amp; CLOUD PLATFORM ENGINEER</span><span class="footer-links"><a href="mailto:akhiljain26845@gmail.com">EMAIL</a><a href="https://www.linkedin.com/in/akhil-jain-83444b106" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="https://github.com/akhiljain26845" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="visit-counter" href="https://hits.sh/akhiljain26845-portfolio/" target="_blank" rel="noopener noreferrer" aria-label="Open website visit statistics"><span class="visit-eye" aria-hidden="true">◉</span><img class="visit-counter-badge" id="siteVisitBadge" alt="Total website visits" width="116" height="20" loading="eager" decoding="async"></a><a href="#home">BACK TO TOP ↑</a></span></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> AKHIL JAIN · DEVOPS &amp; CLOUD PLATFORM ENGINEER</span><span class="footer-links"><a href="mailto:akhiljain26845@gmail.com">EMAIL</a><a href="https://www.linkedin.com/in/akhil-jain-83444b106" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="https://github.com/akhiljain26845" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="visit-stats-link" href="https://hits.sh/akhil-jain-dev.vercel.app/" target="_blank" rel="noopener noreferrer">VISIT STATS ↗</a><a href="#home">BACK TO TOP ↑</a></span></div></footer>
 
 <script>
 const caseData={
@@ -912,18 +920,22 @@ document.querySelectorAll("img:not(.visit-counter-badge)").forEach(img=>img.addE
  }
 }));
 document.getElementById("year").textContent=new Date().getFullYear();
-// Shared visitor counter: each page load requests the live SVG badge.
-// A cache-busting query avoids reusing a previously cached counter image.
+// Shared page-hit counter for the deployed Vercel hostname.
+// The SVG request increments the same counter on every page load.
 const siteVisitBadge=document.getElementById("siteVisitBadge");
 if(siteVisitBadge){
- const counterUrl=new URL("https://hits.sh/akhiljain26845-portfolio.svg");
+ const counterUrl=new URL("https://hits.sh/akhil-jain-dev.vercel.app.svg");
+ counterUrl.searchParams.set("view","total");
  counterUrl.searchParams.set("label","SITE VISITS");
  counterUrl.searchParams.set("style","flat-square");
  counterUrl.searchParams.set("color","#2563eb");
  counterUrl.searchParams.set("labelColor","#0b1220");
  counterUrl.searchParams.set("_",String(Date.now()));
  siteVisitBadge.src=counterUrl.toString();
- siteVisitBadge.addEventListener("error",()=>{siteVisitBadge.hidden=true;},{once:true});
+ siteVisitBadge.addEventListener("error",()=>{
+  const status=document.createElement("span");status.className="visit-counter-status";status.textContent="COUNTER UNAVAILABLE";
+  siteVisitBadge.replaceWith(status);
+ },{once:true});
 }
 const progress=document.getElementById("progress");
 function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"}
