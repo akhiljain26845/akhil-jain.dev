@@ -10,3 +10,8 @@ Before publishing, review project descriptions and ensure they accurately reflec
 
 Contact: akhiljain26845@gmail.com  
 LinkedIn: https://www.linkedin.com/in/akhil-jain-83444b106
+
+
+Professional links:
+- GitHub: https://github.com/akhiljain26845
+- LinkedIn: https://www.linkedin.com/in/akhil-jain-83444b106
