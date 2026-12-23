@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081426">
+<meta name="description" content="Akhil Jain — DevOps & Cloud Platform Engineer with 7+ years across AWS, GCP, Vertex AI, Kubernetes, Terraform, CI/CD, GitOps and cloud automation.">
+<title>Akhil Jain — DevOps & Cloud Platform Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080d13;--bg-soft:#0c131d;--panel:#101a26;--panel-hi:#142232;
+  --ink:#f0f4f2;--muted:#9ba9b5;--soft:#c4ced3;--line:rgba(198,216,223,.13);
+  --mint:#c9f27a;--cyan:#77d9df;--blue:#8caeff;--lav:#b6a3ff;
+  --max:1160px;--radius:17px;--ease:cubic-bezier(.2,.75,.25,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+ radial-gradient(ellipse at 88% 2%,rgba(63,125,140,.13),transparent 28%),
+ radial-gradient(ellipse at 0% 43%,rgba(137,162,93,.07),transparent 28%),
+ linear-gradient(180deg,#080d13,#0a1119 52%,#080d13)}
+::selection{background:var(--mint);color:#10170b}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{font:500 10px "IBM Plex Mono",monospace;letter-spacing:1.8px;text-transform:uppercase;color:var(--mint)}
+.muted{color:var(--muted)}
+.top-progress{height:2px;position:fixed;inset:0 0 auto;z-index:100;background:transparent}
+.top-progress span{display:block;width:0;height:100%;background:var(--mint);box-shadow:0 0 12px rgba(120,181,255,.65)}
+.header{height:74px;position:sticky;top:0;z-index:50;background:rgba(8,13,19,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--mint);color:#10170b;display:grid;place-items:center;font:700 12px "IBM Plex Mono",monospace;box-shadow:0 0 25px rgba(201,242,122,.12)}
+.brand-name{font-size:13px}.brand-name span{color:var(--mint)}
+.nav-links{display:flex;align-items:center;gap:26px;color:#aeb9c1;font-size:11px;font-weight:700}
+.nav-links a{transition:color .2s}.nav-links a:hover,.nav-links a.active{color:var(--mint)}
+.nav-contact{padding:9px 13px;border:1px solid rgba(201,242,122,.4);border-radius:8px;color:var(--mint)}
+.menu-toggle{display:none;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.hero{padding:90px 0 67px;min-height:650px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:58px;align-items:center}
+.availability{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid rgba(201,242,122,.22);border-radius:99px;background:rgba(201,242,122,.045);color:#dce9c9;font:10px "IBM Plex Mono",monospace;letter-spacing:.4px}
+.availability i{height:7px;width:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 0 4px rgba(201,242,122,.1)}
+.hero h1{font:700 clamp(48px,6.5vw,77px)/.99 "Sora",sans-serif;letter-spacing:-4.8px;margin:25px 0 8px}
+.hero h1 span{color:var(--mint)}
+.role{font:600 clamp(17px,2.1vw,22px)/1.35 "Sora",sans-serif;color:#c6d1d5;margin:0 0 22px}
+.hero-copy{max-width:570px;color:var(--muted);font-size:14px;line-height:1.85;margin:0}
+.hero-copy strong{color:#e3eae8;font-weight:700}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:28px}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:11px;font-weight:800;transition:transform .22s var(--ease),border-color .22s,background .22s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(201,242,122,.55)}
+.btn-primary{background:var(--mint);border-color:var(--mint);color:#10170b}
+.btn-primary:hover{background:#d7fa91;box-shadow:0 8px 26px rgba(201,242,122,.16)}
+.btn svg{width:14px;height:14px}
+.quick-facts{display:flex;gap:25px;flex-wrap:wrap;margin-top:39px;padding-top:19px;border-top:1px solid var(--line);max-width:535px}
+.quick-fact strong{display:block;font:600 17px "Sora",sans-serif;letter-spacing:-.5px}
+.quick-fact span{display:block;color:#83929d;font:9px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:1.1px;margin-top:3px}
+.hero-art{min-height:450px;display:grid;place-items:center;position:relative;isolation:isolate}
+.hero-art:before{content:"";position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,rgba(104,197,197,.13),rgba(201,242,122,.035) 43%,transparent 70%);filter:blur(5px)}
+.art-grid{position:absolute;inset:7% 0;background-image:linear-gradient(rgba(169,195,195,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(169,195,195,.075) 1px,transparent 1px);background-size:28px 28px;opacity:.4;mask-image:radial-gradient(ellipse,black 15%,transparent 72%)}
+.blueprint{position:relative;width:100%;max-width:505px;border:1px solid rgba(176,206,203,.21);border-radius:17px;padding:19px;background:linear-gradient(145deg,rgba(19,34,45,.94),rgba(11,20,29,.97));box-shadow:0 28px 85px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.035)}
+.blueprint-top{display:flex;justify-content:space-between;align-items:center;padding:0 1px 15px;border-bottom:1px solid var(--line)}
+.blueprint-top span:first-child{font:10px "IBM Plex Mono",monospace;letter-spacing:1px;color:#c5d0d2}
+.blueprint-top span:last-child{color:var(--mint);font:9px "IBM Plex Mono",monospace}
+.blueprint-title{display:flex;align-items:end;justify-content:space-between;margin:17px 0 15px}
+.blueprint-title h2{font:600 21px/1.14 "Sora",sans-serif;letter-spacing:-.5px;margin:0}
+.blueprint-title small{font:9px "IBM Plex Mono",monospace;color:#8797a0}
+.arch-row{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:4px;align-items:center}
+.arch-node{min-height:89px;border:1px solid rgba(176,206,203,.17);border-radius:10px;background:rgba(255,255,255,.025);padding:12px 9px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
+.arch-node:hover{border-color:rgba(201,242,122,.43);background:rgba(201,242,122,.045);transform:translateY(-3px)}
+.arch-icon{width:27px;height:27px;border-radius:7px;display:grid;place-items:center;background:rgba(201,242,122,.1);color:var(--mint);font:700 10px "IBM Plex Mono",monospace}
+.arch-node:nth-of-type(3) .arch-icon{background:rgba(119,217,223,.1);color:var(--cyan)}
+.arch-node:nth-of-type(5) .arch-icon{background:rgba(182,163,255,.1);color:var(--lav)}
+.arch-node b{font-size:10px}.arch-node small{color:#82919b;font:8px "IBM Plex Mono",monospace}
+.arch-arrow{color:#819398;text-align:center;font-size:14px}
+.arch-row.second{grid-template-columns:1fr 26px 1fr;margin-top:9px;width:67%;margin-left:auto}
+.arch-row.second .arch-node{min-height:72px}
+.arch-connector{height:22px;width:1px;background:linear-gradient(var(--cyan),transparent);margin:0 auto}
+.blueprint-foot{display:flex;justify-content:space-between;gap:12px;padding-top:14px;margin-top:14px;border-top:1px solid var(--line);color:#8799a1;font:8px "IBM Plex Mono",monospace;letter-spacing:.6px}
+.blueprint-foot strong{color:var(--mint);font-weight:500}
+.art-caption{position:absolute;bottom:0;right:6px;font:9px "IBM Plex Mono",monospace;color:#768991;letter-spacing:.7px}
+.brand-rail{border-block:1px solid var(--line);background:rgba(255,255,255,.012)}
+.brand-rail-inner{display:flex;align-items:center;justify-content:space-between;gap:23px;min-height:78px}
+.rail-label{font:9px "IBM Plex Mono",monospace;letter-spacing:1.2px;color:#778993;text-transform:uppercase;white-space:nowrap}
+.brand-list{display:flex;align-items:center;justify-content:space-between;gap:26px;flex:1;flex-wrap:wrap}
+.brand-item{display:inline-flex;align-items:center;gap:8px;color:#c3cdce;font:600 10px "IBM Plex Mono",monospace;white-space:nowrap}
+.brand-item img{width:18px;height:18px;object-fit:contain;filter:saturate(.9)}
+.section{padding:96px 0}
+.section-intro{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:end;margin-bottom:38px}
+.section-title{font:600 clamp(30px,4.1vw,47px)/1.08 "Sora",sans-serif;letter-spacing:-1.8px;margin:12px 0 0}
+.section-title span{color:var(--mint)}
+.section-summary{max-width:575px;color:var(--muted);font-size:13px;line-height:1.85;margin:0 0 3px}
+.capability-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.capability{padding:24px 23px 25px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:204px;position:relative;transition:background .25s}
+.capability:hover{background:rgba(201,242,122,.025)}
+.capability-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.capability-num{font:10px "IBM Plex Mono",monospace;color:#6f8088}
+.capability-icon{width:35px;height:35px;border:1px solid rgba(201,242,122,.2);background:rgba(201,242,122,.055);border-radius:9px;display:grid;place-items:center;color:var(--mint);font-size:16px}
+.capability h3{font:600 16px "Sora",sans-serif;margin:0 0 8px}
+.capability p{font-size:11px;line-height:1.8;color:var(--muted);margin:0;max-width:320px}
+.capability .toolline{font:9px "IBM Plex Mono",monospace;color:#a9c8b4;margin-top:15px;letter-spacing:.25px}
+.work-section{background:linear-gradient(180deg,rgba(255,255,255,.014),transparent 75%);border-block:1px solid rgba(198,216,223,.07)}
+.work-wrap{display:grid;grid-template-columns:.72fr 1.28fr;gap:42px;align-items:start}
+.work-tabs{display:grid;border-top:1px solid var(--line)}
+.work-tab{border:0;border-bottom:1px solid var(--line);padding:17px 13px;background:transparent;text-align:left;color:#94a4ac;display:grid;grid-template-columns:32px 1fr 17px;gap:10px;align-items:center;transition:.2s}
+.work-tab .n{font:10px "IBM Plex Mono",monospace;color:#667780}
+.work-tab strong{display:block;font:600 12px "Sora",sans-serif;color:inherit}
+.work-tab small{display:block;font:9px "IBM Plex Mono",monospace;color:#71818b;margin-top:4px}
+.work-tab .arr{opacity:0;transform:translateX(-4px);color:var(--mint);transition:.2s}
+.work-tab:hover,.work-tab.active{background:rgba(201,242,122,.035);color:var(--ink);padding-left:17px}
+.work-tab.active .n{color:var(--mint)}.work-tab.active .arr{opacity:1;transform:none}
+.case-panel{border:1px solid rgba(201,242,122,.2);border-radius:15px;padding:27px;background:linear-gradient(140deg,rgba(20,35,45,.95),rgba(12,22,31,.98));min-height:420px;box-shadow:0 22px 55px rgba(0,0,0,.16)}
+.case-meta{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.case-meta span:first-child{font:9px "IBM Plex Mono",monospace;letter-spacing:1.2px;color:var(--mint)}
+.case-meta span:last-child{font:9px "IBM Plex Mono",monospace;color:#7d9098}
+.case-panel h3{font:600 24px/1.17 "Sora",sans-serif;letter-spacing:-.7px;margin:13px 0 10px}
+.case-panel>p{max-width:680px;color:var(--muted);font-size:12px;line-height:1.85;margin:0}
+.flow-title{font:9px "IBM Plex Mono",monospace;letter-spacing:1px;color:#87989e;text-transform:uppercase;margin:26px 0 10px}
+.flow{display:flex;align-items:stretch;gap:6px}
+.flow-step{flex:1;min-width:0;padding:12px 9px;border:1px solid rgba(198,216,223,.14);border-radius:8px;background:rgba(255,255,255,.018)}
+.flow-step b{display:block;font:600 10px "Sora",sans-serif}
+.flow-step small{display:block;color:#80919a;font:8px "IBM Plex Mono",monospace;margin-top:5px}
+.flow-arrow{align-self:center;color:var(--mint);font-size:12px}
+.case-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.case-label{font:9px "IBM Plex Mono",monospace;color:#81929a;text-transform:uppercase;letter-spacing:.8px;margin-bottom:9px}
+.case-points{display:grid;gap:7px}
+.case-point{font-size:10px;color:#bac7ca;display:flex;gap:8px;align-items:flex-start}
+.case-point i{font-style:normal;color:var(--mint)}
+.case-stack{display:flex;gap:6px;flex-wrap:wrap}
+.stack-tag{padding:6px 8px;border:1px solid rgba(119,217,223,.15);border-radius:5px;background:rgba(119,217,223,.035);font:8px "IBM Plex Mono",monospace;color:#a5c6c8}
+.case-note{margin-top:16px;display:flex;align-items:flex-start;gap:8px;color:#85969d;font-size:9px;line-height:1.65}
+.hunch-brand{display:inline-flex;align-items:center;gap:8px;color:#eaf3e9;font:700 11px "Sora",sans-serif;letter-spacing:.2px}
+.hunch-mark{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:#c9f27a;color:#10200f;font:700 16px "Sora",sans-serif;box-shadow:0 0 20px rgba(201,242,122,.15)}
+.app-store-link{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(201,242,122,.34);border-radius:7px;padding:7px 10px;color:#dff3c2;font:9px "IBM Plex Mono",monospace;transition:.2s}
+.app-store-link:hover{background:rgba(201,242,122,.08);border-color:var(--mint)}
+.case-note span{color:var(--cyan)}
+.stack-section{padding-bottom:90px}
+.stack-layout{display:grid;grid-template-columns:.68fr 1.32fr;gap:50px}
+.stack-aside{position:sticky;top:110px}
+.stack-aside p{font-size:12px;color:var(--muted);line-height:1.85;max-width:300px}
+.stack-groups{display:grid;gap:12px}
+.stack-group{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015);padding:17px 18px}
+.stack-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.stack-group-head h3{font:600 12px "Sora",sans-serif;margin:0}
+.stack-group-head span{font:8px "IBM Plex Mono",monospace;color:#71838b}
+.logo-grid{display:flex;flex-wrap:wrap;gap:8px}
+.logo-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(192,212,216,.12);border-radius:7px;padding:7px 9px;color:#c6d2d3;font-size:9px;background:rgba(255,255,255,.018);transition:.2s}
+.logo-chip:hover{border-color:rgba(201,242,122,.35);background:rgba(201,242,122,.035)}
+.logo-chip img{width:15px;height:15px;object-fit:contain}
+.experience-band{border-block:1px solid var(--line);background:rgba(255,255,255,.012)}
+.experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.experience-item{padding:23px 27px;border-right:1px solid var(--line)}
+.experience-item:first-child{padding-left:0}.experience-item:last-child{border:0}
+.exp-number{font:10px "IBM Plex Mono",monospace;color:var(--mint)}
+.experience-item h3{font:600 15px "Sora",sans-serif;margin:12px 0 7px}
+.experience-item p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.cert-section{padding-top:88px}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.cert-card{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.018);transition:.2s}
+.cert-card:hover{border-color:rgba(201,242,122,.32);transform:translateY(-2px)}
+.cert-mark{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);display:grid;place-items:center;flex:0 0 44px}
+.cert-mark img{width:24px;height:24px;object-fit:contain}
+.cert-card h3{font:600 11px/1.5 "Sora",sans-serif;margin:0}
+.cert-card p{font:8px "IBM Plex Mono",monospace;color:#7e9098;margin:4px 0 0}
+.contact{padding:83px 0 95px}
+.contact-panel{position:relative;overflow:hidden;border:1px solid rgba(201,242,122,.23);border-radius:17px;padding:39px;background:linear-gradient(120deg,#172731,#101c26 65%,#142332);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.contact-panel:after{content:"AJ";position:absolute;right:12%;top:-62px;font:700 230px "Sora",sans-serif;letter-spacing:-22px;color:rgba(201,242,122,.035);pointer-events:none}
+.contact-panel h2{font:600 clamp(29px,4vw,43px)/1.08 "Sora",sans-serif;letter-spacing:-1.7px;margin:11px 0}
+.contact-panel p{max-width:535px;font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.contact-actions{display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}
+.contact-actions .btn{white-space:nowrap}
+.footer{border-top:1px solid var(--line);padding:21px 0;color:#75858c;font:9px "IBM Plex Mono",monospace}
+.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.footer-links{display:flex;gap:17px}.footer-links a:hover{color:var(--mint)}
+.reveal{opacity:0;transform:translateY(13px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:950px){
+ .hero-grid{grid-template-columns:1fr;gap:22px}.hero{padding-top:70px}.hero-art{min-height:400px}
+ .section-intro{grid-template-columns:1fr;gap:16px}.work-wrap{grid-template-columns:1fr;gap:22px}
+ .work-tabs{grid-template-columns:repeat(2,1fr);border-top:0;gap:7px}
+ .work-tab{border:1px solid var(--line);border-radius:8px;padding:13px}
+ .work-tab:hover,.work-tab.active{padding-left:13px}
+ .stack-layout{grid-template-columns:1fr;gap:20px}.stack-aside{position:static}.stack-aside p{max-width:650px}
+}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 32px)}.header{height:65px}.menu-toggle{display:block}
+ .nav-links{display:none;position:absolute;top:64px;left:16px;right:16px;padding:15px;background:#101a26;border:1px solid var(--line);border-radius:11px;flex-direction:column;align-items:stretch;gap:14px}
+ .nav-links.open{display:flex}.nav-contact{text-align:center}
+ .hero{padding:55px 0 48px;min-height:0}.hero h1{letter-spacing:-3px}.hero-grid{gap:8px}
+ .hero-art{min-height:330px}.blueprint{padding:13px}.blueprint-title h2{font-size:18px}
+ .arch-row{grid-template-columns:1fr 15px 1fr 15px 1fr;gap:3px}
+ .arch-node{padding:8px 6px;min-height:81px}.arch-node b{font-size:9px}.arch-node small{font-size:7px}
+ .arch-row.second{grid-template-columns:1fr 15px 1fr;width:78%}
+ .brand-rail-inner{padding:17px 0;display:block}.rail-label{display:block;margin-bottom:13px}.brand-list{justify-content:flex-start;gap:15px}
+ .section{padding:72px 0}.capability-grid{grid-template-columns:1fr 1fr}
+ .capability{padding:18px 15px;min-height:205px}.capability h3{font-size:14px}
+ .work-tabs{grid-template-columns:1fr 1fr}.work-tab{grid-template-columns:22px 1fr 10px;gap:7px;padding:11px 8px}
+ .work-tab strong{font-size:10px}.work-tab small{font-size:8px}
+ .case-panel{padding:18px}.case-panel h3{font-size:21px}
+ .flow{gap:3px}.flow-step{padding:9px 5px}.flow-step b{font-size:8px}.flow-step small{font-size:7px}.flow-arrow{font-size:9px}
+ .case-bottom{grid-template-columns:1fr}.stack-group{padding:14px}
+ .experience-grid{grid-template-columns:1fr}.experience-item{border-right:0;border-bottom:1px solid var(--line);padding:19px 0}
+ .experience-item:last-child{border-bottom:0}.cert-grid{grid-template-columns:1fr}
+ .contact{padding:65px 0}.contact-panel{padding:25px;grid-template-columns:1fr}.contact-actions{margin-top:8px}
+ .footer-inner{flex-direction:column}
+}
+@media(max-width:390px){
+ .capability-grid{grid-template-columns:1fr}.capability{min-height:0}
+ .quick-facts{gap:17px}.quick-fact strong{font-size:15px}
+ .work-tabs{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ .reveal{opacity:1;transform:none}
+}
+
+/* ── Art direction refinement: typography, rhythm & restrained motion ── */
+:root{
+  --ink:#f4f7f5;--muted:#a8b5bd;--soft:#d0d9dc;--line:rgba(198,216,223,.15);
+  --mint:#d0f58a;--cyan:#83e0e2;--radius:20px;
+  --display:"Sora",sans-serif;--body:"Plus Jakarta Sans",sans-serif;--mono:"IBM Plex Mono",monospace;
+}
+body{font-family:var(--body);font-size:15px;letter-spacing:-.012em;line-height:1.72;font-weight:500}
+.wrap{width:min(1200px,calc(100% - 56px))}
+.kicker{font:600 10px/1.4 var(--mono);letter-spacing:2px;color:var(--mint)}
+.muted,.section-summary,.hero-copy,.capability p,.stack-aside p,.experience-item p,.contact-panel p{color:#aebbc2}
+.header{height:78px;background:rgba(7,12,18,.78);border-bottom-color:rgba(198,216,223,.12);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.brand-mark{width:38px;height:38px;border-radius:12px;font:700 13px var(--mono);box-shadow:0 0 30px rgba(208,245,138,.16);transition:transform .45s var(--ease),box-shadow .45s}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06);box-shadow:0 0 34px rgba(208,245,138,.28)}
+.brand-name{font-size:14px;letter-spacing:.04em}
+.nav-links{gap:29px;font-size:12px;letter-spacing:-.01em}
+.nav-links a{position:relative;padding:8px 0}
+.nav-links a:not(.nav-contact):after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--mint);transition:right .28s var(--ease)}
+.nav-links a:hover:after,.nav-links a.active:after{right:0}
+.nav-contact{padding:10px 15px;border-radius:10px;font-size:11px;letter-spacing:.01em;transition:background .25s,transform .25s}
+.nav-contact:hover{background:rgba(208,245,138,.08);transform:translateY(-1px)}
+.hero{min-height:690px;padding:100px 0 78px}
+.hero-grid{gap:64px;grid-template-columns:1.02fr .98fr}
+.availability{padding:8px 13px;font:500 10px/1.4 var(--mono);letter-spacing:.45px;background:rgba(208,245,138,.06);color:#e8f4d8}
+.availability i{animation:statusPulse 2.2s ease-in-out infinite}
+.hero h1{font:800 clamp(56px,7vw,88px)/1.02 var(--display);letter-spacing:-.075em;margin:27px 0 14px}
+.hero h1 span{display:inline-block;color:var(--mint);text-shadow:0 0 32px rgba(208,245,138,.17)}
+.role{font:600 clamp(19px,2.2vw,25px)/1.38 var(--display);letter-spacing:-.045em;color:#dce5e6;margin-bottom:23px}
+.hero-copy{max-width:600px;font-size:15px;line-height:1.95;letter-spacing:-.012em}
+.hero-copy strong{color:#f0f5ee;font-weight:800}
+.btn{min-height:48px;padding:0 19px;border-radius:11px;font:700 12px/1 var(--body);letter-spacing:-.01em;transition:transform .28s var(--ease),border-color .28s,background .28s,box-shadow .28s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.btn-primary{box-shadow:0 8px 24px rgba(208,245,138,.12)}
+.quick-facts{gap:31px;margin-top:43px;padding-top:22px}
+.quick-fact strong{font:700 19px/1.3 var(--display);letter-spacing:-.055em}
+.quick-fact span{font:500 9px/1.55 var(--mono);letter-spacing:1.05px;color:#96a5ae;margin-top:5px}
+.hero-art{min-height:480px}
+.hero-art:before{width:440px;height:440px;animation:ambientBreathe 8s ease-in-out infinite}
+.art-grid{opacity:.5;background-size:32px 32px;mask-image:radial-gradient(ellipse,black 15%,transparent 74%)}
+.blueprint{max-width:530px;padding:22px;border-radius:21px;border-color:rgba(176,206,203,.24);background:linear-gradient(145deg,rgba(22,39,51,.96),rgba(9,17,25,.98));box-shadow:0 35px 100px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.055);animation:blueprintFloat 7s ease-in-out infinite}
+.blueprint:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(208,245,138,.045) 48%,transparent 72%);background-size:220% 100%;animation:blueprintSheen 9s ease-in-out infinite}
+.blueprint-top span:first-child{font:500 10px var(--mono);letter-spacing:1.2px}
+.blueprint-top span:last-child{font:500 9px var(--mono)}
+.blueprint-title h2{font:700 23px/1.18 var(--display);letter-spacing:-.055em}
+.arch-node{border-radius:12px;background:rgba(255,255,255,.035);padding:13px 10px;transition:transform .35s var(--ease),border-color .35s,background .35s,box-shadow .35s}
+.arch-node:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.arch-node b{font:700 11px var(--body)}
+.arch-node small{font:500 9px var(--mono);color:#9aabb3}
+.brand-rail{background:rgba(255,255,255,.018)}
+.brand-rail-inner{min-height:84px}
+.rail-label{font:500 9px var(--mono);letter-spacing:1.35px;color:#93a2aa}
+.brand-list{gap:25px}
+.brand-item{font:600 11px var(--mono);color:#d0dadd;gap:9px;transition:transform .25s,color .25s}
+.brand-item:hover{transform:translateY(-2px);color:var(--mint)}
+.brand-item img{width:20px;height:20px}
+.section{padding:108px 0}
+.section-intro{gap:78px;margin-bottom:44px}
+.section-title{font:700 clamp(34px,4.25vw,52px)/1.13 var(--display);letter-spacing:-.07em;margin-top:15px}
+.section-summary{max-width:590px;font-size:14px;line-height:1.95;letter-spacing:-.01em}
+.capability-grid{border-top-color:rgba(198,216,223,.16);border-left-color:rgba(198,216,223,.16)}
+.capability{padding:28px 26px 29px;min-height:225px;transition:background .3s,border-color .3s,transform .35s var(--ease)}
+.capability:hover{background:linear-gradient(145deg,rgba(208,245,138,.055),rgba(255,255,255,.012));transform:translateY(-3px)}
+.capability-icon{width:40px;height:40px;border-radius:12px;font-size:18px;transition:transform .35s var(--ease),background .35s}
+.capability:hover .capability-icon{transform:rotate(-7deg) scale(1.06);background:rgba(208,245,138,.11)}
+.capability-num{font:500 9px var(--mono);letter-spacing:.55px;color:#81919a}
+.capability h3{font:700 17px/1.45 var(--display);letter-spacing:-.045em;margin-bottom:10px}
+.capability p{font-size:12px;line-height:1.9;letter-spacing:-.005em}
+.capability .toolline{font:500 9px/1.6 var(--mono);letter-spacing:.35px;color:#c0dbb1;margin-top:17px}
+.work-section{background:linear-gradient(180deg,rgba(255,255,255,.022),transparent 75%);border-block-color:rgba(198,216,223,.09)}
+.work-wrap{gap:46px}
+.work-tab{padding:19px 14px;grid-template-columns:34px 1fr 17px;gap:12px;transition:background .25s,color .25s,padding .25s,border-color .25s}
+.work-tab .n{font:500 10px var(--mono);color:#81919a}
+.work-tab strong{font:700 12px/1.55 var(--display);letter-spacing:-.025em}
+.work-tab small{font:500 9px/1.6 var(--mono);color:#8d9da6;margin-top:4px}
+.work-tab:hover,.work-tab.active{background:rgba(208,245,138,.055);border-bottom-color:rgba(208,245,138,.18);padding-left:19px}
+.case-panel{border-radius:19px;padding:31px;background:linear-gradient(145deg,rgba(21,39,51,.98),rgba(10,19,28,.99));min-height:430px;box-shadow:0 26px 70px rgba(0,0,0,.22);transition:border-color .3s,transform .3s}
+.case-panel h3{font:700 clamp(24px,2.5vw,29px)/1.2 var(--display);letter-spacing:-.055em;margin:16px 0 13px}
+.case-panel>p{font-size:13px;line-height:1.95;color:#b0bdc4}
+.case-meta span:first-child{font:500 9px var(--mono);letter-spacing:1.3px}
+.case-meta span:last-child{font:500 9px var(--mono);letter-spacing:.3px}
+.flow-title{font:500 9px var(--mono);letter-spacing:1.15px;color:#a2b1b8;margin-top:29px}
+.flow-step{padding:13px 10px;border-radius:10px;background:rgba(255,255,255,.028);transition:border-color .25s,transform .25s,background .25s}
+.flow-step:hover{border-color:rgba(208,245,138,.32);transform:translateY(-3px);background:rgba(208,245,138,.035)}
+.flow-step b{font:700 11px var(--display);letter-spacing:-.025em}
+.flow-step small{font:500 9px var(--mono);color:#96a7af}
+.case-point{font-size:11px;line-height:1.65;color:#ced8d9}
+.case-label{font:500 9px var(--mono);letter-spacing:1px;color:#95a5ad}
+.stack-tag{font:500 9px var(--mono);padding:7px 9px;border-radius:7px;color:#c4e0e1}
+.case-note{font-size:10px;line-height:1.75;color:#a2b0b6}
+.hunch-brand{font:700 12px var(--display)}
+.app-store-link{font:500 9px var(--mono);border-radius:8px;padding:8px 11px}
+.stack-layout{gap:58px}
+.stack-aside p{font-size:13px;line-height:1.95}
+.stack-group{border-radius:15px;padding:20px 21px;background:rgba(255,255,255,.02);transition:border-color .3s,transform .3s,background .3s}
+.stack-group:hover{border-color:rgba(208,245,138,.25);transform:translateX(3px);background:rgba(255,255,255,.028)}
+.stack-group-head h3{font:700 13px var(--display);letter-spacing:-.025em}
+.stack-group-head span{font:500 9px var(--mono)}
+.logo-chip{font-size:10px;padding:8px 10px;border-radius:9px;color:#d3dddd;transition:transform .25s,border-color .25s,background .25s}
+.logo-chip:hover{transform:translateY(-2px);border-color:rgba(208,245,138,.4)}
+.experience-item{padding:27px 31px}
+.exp-number{font:500 10px var(--mono)}
+.experience-item h3{font:700 16px/1.4 var(--display);letter-spacing:-.04em;margin:13px 0 9px}
+.experience-item p{font-size:12px;line-height:1.9}
+.cert-grid{gap:15px}
+.cert-card{padding:20px;border-radius:15px;background:rgba(255,255,255,.022);transition:transform .3s var(--ease),border-color .3s,background .3s,box-shadow .3s}
+.cert-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.04);box-shadow:0 14px 38px rgba(0,0,0,.2)}
+.cert-mark{width:48px;height:48px;flex-basis:48px;border-radius:13px}
+.cert-card h3{font:700 12px/1.55 var(--display);letter-spacing:-.025em}
+.cert-card p{font:500 9px var(--mono);letter-spacing:.65px;color:#98a8ae}
+.contact{padding:92px 0 105px}
+.contact-panel{padding:48px;border-radius:22px;background:linear-gradient(120deg,#1a3038,#101f2b 65%,#172a3a);box-shadow:0 26px 80px rgba(0,0,0,.2)}
+.contact-panel h2{font:700 clamp(32px,4.3vw,49px)/1.13 var(--display);letter-spacing:-.07em;margin:14px 0}
+.contact-panel p{font-size:13px;line-height:1.95}
+.footer{padding:25px 0;font:500 9px var(--mono);letter-spacing:.3px;color:#92a1a8}
+.footer-links{gap:21px}
+.reveal{opacity:0;transform:translateY(22px);filter:blur(3px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+/* Small, purposeful motion: ambient light, technical diagram and staggered cards. */
+@keyframes heroEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes heroArtEnter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.hero-copy-column{animation:heroEnter .85s .04s var(--ease) both}
+.hero-art{animation:heroArtEnter 1s .16s var(--ease) both}
+@keyframes statusPulse{0%,100%{box-shadow:0 0 0 4px rgba(208,245,138,.1)}50%{box-shadow:0 0 0 8px rgba(208,245,138,.025)}}
+@keyframes ambientBreathe{0%,100%{opacity:.75;transform:scale(.96)}50%{opacity:1;transform:scale(1.045)}}
+@keyframes blueprintFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes blueprintSheen{0%,65%,100%{background-position:120% 0}82%{background-position:-120% 0}}
+.capability-grid .capability,.work-tabs .work-tab,.cert-grid .cert-card,.stack-groups .stack-group,.experience-grid .experience-item{opacity:0;transform:translateY(13px);transition:opacity .55s var(--ease),transform .55s var(--ease),background .3s,border-color .3s,box-shadow .3s}
+.reveal.in .capability-grid .capability,.reveal.in .work-tabs .work-tab,.reveal.in .cert-grid .cert-card,.reveal.in .stack-groups .stack-group,.reveal.in .experience-grid .experience-item{opacity:1;transform:none}
+.capability-grid .capability:nth-child(2),.work-tabs .work-tab:nth-child(2),.cert-grid .cert-card:nth-child(2),.stack-groups .stack-group:nth-child(2),.experience-grid .experience-item:nth-child(2){transition-delay:.07s}
+.capability-grid .capability:nth-child(3),.work-tabs .work-tab:nth-child(3),.cert-grid .cert-card:nth-child(3),.stack-groups .stack-group:nth-child(3),.experience-grid .experience-item:nth-child(3){transition-delay:.14s}
+.capability-grid .capability:nth-child(4),.work-tabs .work-tab:nth-child(4){transition-delay:.21s}
+.capability-grid .capability:nth-child(5),.work-tabs .work-tab:nth-child(5){transition-delay:.28s}
+.capability-grid .capability:nth-child(6),.work-tabs .work-tab:nth-child(6){transition-delay:.35s}
+.work-tabs .work-tab:nth-child(7){transition-delay:.42s}
+.case-panel.is-changing{opacity:0;transform:translateY(8px) scale(.995)}
+@media(max-width:950px){.wrap{width:min(100% - 44px,760px)}.hero{min-height:0;padding-top:76px}.hero-grid{gap:26px}.hero-art{min-height:425px}.section{padding:88px 0}.section-intro{gap:22px}.work-wrap{gap:25px}.stack-layout{gap:28px}}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 34px)}.header{height:68px}.brand-mark{width:35px;height:35px}.brand-name{font-size:13px}
+ .nav-links{top:67px;left:17px;right:17px;padding:17px;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+ .nav-links a{font-size:13px;padding:5px 0}.nav-contact{text-align:center}
+ .hero{padding:58px 0 48px}.hero h1{font-size:clamp(52px,13vw,69px);letter-spacing:-.075em;margin-top:22px}.role{font-size:19px}.hero-copy{font-size:14px;line-height:1.9}
+ .hero-actions{gap:9px}.btn{min-height:46px;padding:0 14px;font-size:11px}
+ .quick-facts{gap:17px;margin-top:30px}.quick-fact strong{font-size:17px}.quick-fact span{font-size:8px}
+ .hero-art{min-height:325px}.hero-art:before{width:300px;height:300px}.blueprint{padding:14px;border-radius:16px;animation:blueprintFloat 8s ease-in-out infinite}.blueprint-title h2{font-size:19px}
+ .arch-node{min-height:79px;padding:8px 6px}.arch-node b{font-size:9px}.arch-node small{font-size:7px}.arch-icon{width:24px;height:24px}.blueprint-top span:first-child{font-size:8px}.blueprint-foot{font-size:7px}
+ .brand-rail-inner{padding:18px 0}.brand-list{gap:14px 18px}.brand-item{font-size:9px}.brand-item img{width:17px;height:17px}
+ .section{padding:76px 0}.section-intro{gap:14px;margin-bottom:30px}.section-title{font-size:clamp(32px,9vw,42px);letter-spacing:-.07em}.section-summary{font-size:12px;line-height:1.9}
+ .capability-grid{grid-template-columns:1fr 1fr}.capability{padding:19px 15px;min-height:220px}.capability h3{font-size:14px}.capability p{font-size:11px}.capability .toolline{font-size:8px}
+ .work-tabs{gap:6px}.work-tab{padding:12px 9px;grid-template-columns:21px 1fr 10px;gap:7px}.work-tab:hover,.work-tab.active{padding-left:12px}.work-tab strong{font-size:10px}.work-tab small{font-size:8px}
+ .case-panel{padding:19px;border-radius:16px;min-height:0}.case-panel h3{font-size:22px}.case-panel>p{font-size:12px}.flow{gap:3px}.flow-step{padding:10px 6px}.flow-step b{font-size:8px}.flow-step small{font-size:7px}.flow-arrow{font-size:9px}
+ .case-point{font-size:10px}.case-bottom{grid-template-columns:1fr}.stack-group{padding:16px}.experience-item{padding:20px 0}.experience-item p{font-size:11px}
+ .cert-grid{grid-template-columns:1fr}.contact{padding:68px 0 78px}.contact-panel{padding:27px;grid-template-columns:1fr;border-radius:17px}.contact-panel h2{font-size:34px}.contact-panel p{font-size:12px}.contact-actions{margin-top:10px}
+ .footer{font-size:8px}.footer-inner{flex-direction:column}.footer-links{gap:16px}
+}
+@media(max-width:390px){.capability-grid{grid-template-columns:1fr}.capability{min-height:0}.quick-facts{gap:14px}.work-tabs{grid-template-columns:1fr}.hero-art{min-height:300px}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none;filter:none}
+ .capability-grid .capability,.work-tabs .work-tab,.cert-grid .cert-card,.stack-groups .stack-group,.experience-grid .experience-item{opacity:1;transform:none}
+}
+
+
+/* Ensure the reveal targets themselves can expose their staggered children. */
+.capability-grid.in .capability{opacity:1;transform:none}
+.cert-grid.in .cert-card{opacity:1;transform:none}
+.stack-groups.in .stack-group{opacity:1;transform:none}
+.experience-item.reveal.in{opacity:1;transform:none;filter:none}
+.stack-groups.in .stack-group:nth-child(2){transition-delay:.08s}
+.stack-groups.in .stack-group:nth-child(3){transition-delay:.16s}
+.stack-groups.in .stack-group:nth-child(4){transition-delay:.24s}
+.experience-item:nth-child(2){transition-delay:.08s}
+.experience-item:nth-child(3){transition-delay:.16s}
+@media(prefers-reduced-motion:reduce){.capability-grid .capability,.cert-grid .cert-card,.stack-groups .stack-group,.experience-grid .experience-item{opacity:1;transform:none;filter:none}}
+
+
+
+/* ================================================================
+   FINAL UI SYSTEM — midnight blue / crisp typography / restrained motion
+   ================================================================ */
+:root{
+  color-scheme:dark;
+  --bg:#07111f; --bg-soft:#0b1a2d; --panel:#0e1e33; --panel-hi:#142945;
+  --ink:#f4f7fc; --muted:#adbdcf; --soft:#d6e1ef;
+  --line:rgba(167,195,229,.16);
+  --mint:#78b5ff; --cyan:#9bd0ff; --blue:#78b5ff; --lav:#a8bcff;
+  --accent:#5d9df4; --accent-strong:#397fe2; --accent-soft:#b8d9ff;
+  --max:1180px; --radius:18px;
+  --display:"DM Sans",Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"DM Sans",Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;font-weight:400;line-height:1.7;letter-spacing:0}
+body:before{background:radial-gradient(ellipse at 86% 4%,rgba(53,125,219,.17),transparent 31%),radial-gradient(ellipse at 0% 48%,rgba(34,87,160,.10),transparent 32%),linear-gradient(180deg,#07111f,#09172a 55%,#07111f)}
+::selection{background:#4e91e8;color:#06101e}
+.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto}
+.kicker{font:600 11px/1.45 var(--mono);letter-spacing:1.25px;text-transform:uppercase;color:#8fc2ff}
+.muted{color:var(--muted)}
+.header{height:76px;background:rgba(7,17,31,.9);border-bottom:1px solid rgba(167,195,229,.13);backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.brand{gap:12px}.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#a9d3ff,#4d91e9);color:#071528;font:800 12px var(--mono);box-shadow:0 7px 24px rgba(76,145,233,.24)}
+.brand:hover .brand-mark{transform:translateY(-1px);box-shadow:0 9px 30px rgba(76,145,233,.33)}
+.brand-name{font:700 14px var(--display);letter-spacing:.04em}.brand-name span{color:var(--mint)}
+.nav-links{gap:25px;font:600 12px var(--body);color:#b9c8d9}
+.nav-links a{transition:color .2s ease}.nav-links a:hover,.nav-links a.active{color:#a8d0ff}
+.nav-links a:not(.nav-contact):after{background:#78b5ff}
+.nav-contact{padding:10px 15px;border:1px solid rgba(120,181,255,.42);border-radius:9px;color:#a8d0ff}
+.nav-contact:hover{background:rgba(120,181,255,.1)}
+.menu-toggle{border-color:var(--line);border-radius:9px;padding:8px 11px}
+.hero{min-height:670px;padding:86px 0 70px}
+.hero-grid{grid-template-columns:1.05fr .95fr;gap:60px}
+.availability{padding:8px 12px;border-color:rgba(120,181,255,.3);background:rgba(61,133,221,.1);color:#dcecff;font:500 10px/1.45 var(--mono);letter-spacing:.25px}
+.availability i{background:#62a8ff;box-shadow:0 0 0 4px rgba(98,168,255,.15);animation:none}
+.hero h1{font:800 clamp(54px,6.3vw,78px)/1.04 var(--display);letter-spacing:-.055em;margin:26px 0 12px}
+.hero h1 span{color:#83bbff;text-shadow:0 0 28px rgba(102,166,243,.18)}
+.role{font:600 clamp(19px,2vw,24px)/1.4 var(--display);letter-spacing:-.025em;color:#dce8f7;margin:0 0 22px}
+.hero-copy{max-width:590px;color:#b2c2d2;font-size:16px;line-height:1.85;letter-spacing:0}
+.hero-copy strong{color:#f0f6ff;font-weight:700}
+.hero-actions{gap:11px;margin-top:27px}
+.btn{min-height:47px;padding:0 17px;border-radius:9px;border:1px solid rgba(169,196,229,.2);background:rgba(255,255,255,.025);font:650 12px var(--body);letter-spacing:0;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);border-color:rgba(120,181,255,.58);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn-primary{background:#6caaf5;border-color:#6caaf5;color:#06162b;box-shadow:0 8px 22px rgba(76,145,233,.18)}
+.btn-primary:hover{background:#8abfff;border-color:#8abfff;box-shadow:0 10px 26px rgba(76,145,233,.25)}
+.quick-facts{gap:28px;margin-top:38px;padding-top:20px;border-color:var(--line)}
+.quick-fact strong{font:700 19px/1.35 var(--display);letter-spacing:-.035em}
+.quick-fact span{font:500 10px/1.5 var(--mono);letter-spacing:.65px;color:#9cafc2;margin-top:5px}
+.hero-art{min-height:450px;animation:heroArtEnter .55s .08s ease both}
+.hero-art:before{width:420px;height:420px;background:radial-gradient(circle,rgba(71,139,219,.22),rgba(43,97,168,.07) 45%,transparent 70%);filter:blur(4px);animation:none}
+.art-grid{opacity:.32;background-image:linear-gradient(rgba(145,183,228,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(145,183,228,.09) 1px,transparent 1px);background-size:30px 30px}
+.blueprint{position:relative;max-width:520px;padding:21px;border-radius:18px;border-color:rgba(145,183,228,.26);background:linear-gradient(145deg,rgba(17,39,67,.98),rgba(8,22,40,.98));box-shadow:0 28px 76px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.055);animation:none}
+.blueprint:before{display:none}
+.blueprint-top{padding-bottom:14px;border-color:var(--line)}
+.blueprint-top span:first-child{font:500 10px var(--mono);letter-spacing:.9px;color:#cfdded}
+.blueprint-top span:last-child{font:500 9px var(--mono);color:#8fc2ff}
+.blueprint-title{margin:16px 0 14px}
+.blueprint-title h2{font:700 22px/1.2 var(--display);letter-spacing:-.035em}
+.blueprint-title small{font:500 9px var(--mono);color:#9bb0c6}
+.arch-node{border-color:rgba(145,183,228,.2);border-radius:10px;background:rgba(255,255,255,.035);transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.arch-node:hover{border-color:rgba(120,181,255,.6);background:rgba(120,181,255,.08);transform:translateY(-2px);box-shadow:none}
+.arch-icon{background:rgba(120,181,255,.13);color:#9bcaff}
+.arch-node:nth-of-type(3) .arch-icon,.arch-node:nth-of-type(5) .arch-icon{background:rgba(120,181,255,.13);color:#9bcaff}
+.arch-node b{font:650 11px var(--body)}.arch-node small{font:500 9px var(--mono);color:#9eb0c3}
+.arch-arrow{color:#91b9e7}.arch-connector{background:linear-gradient(#82b9f4,transparent)}
+.blueprint-foot{border-color:var(--line);color:#9cafc2;font:500 9px var(--mono)}.blueprint-foot strong{color:#9acaff}
+.art-caption{font:500 9px var(--mono);color:#8198b3;letter-spacing:.45px}
+.brand-rail{background:rgba(255,255,255,.018);border-color:var(--line)}
+.brand-rail-inner{min-height:82px}.rail-label{font:500 10px var(--mono);letter-spacing:.9px;color:#91a6bd}
+.brand-list{gap:22px}.brand-item{font:600 11px var(--mono);color:#d0dced;transition:transform .2s,color .2s}.brand-item:hover{color:#a8d0ff;transform:translateY(-1px)}
+.section{padding:94px 0}
+.section-intro{grid-template-columns:.9fr 1.1fr;gap:65px;margin-bottom:40px}
+.section-title{font:750 clamp(34px,4vw,49px)/1.12 var(--display);letter-spacing:-.045em;margin:12px 0 0}
+.section-title span{color:#8fc2ff}
+.section-summary{max-width:590px;color:#afc0d2;font-size:14px;line-height:1.85}
+.capability-grid{border-color:rgba(167,195,229,.16)}
+.capability{padding:25px 23px;min-height:215px;border-color:rgba(167,195,229,.16);transition:background .2s,border-color .2s,transform .2s}
+.capability:hover{background:rgba(87,151,227,.06);transform:translateY(-2px)}
+.capability-icon{width:38px;height:38px;border-color:rgba(120,181,255,.28);background:rgba(120,181,255,.1);color:#9acaff}
+.capability:hover .capability-icon{transform:translateY(-1px);background:rgba(120,181,255,.16)}
+.capability-num{font:500 10px var(--mono);color:#91a6bd;letter-spacing:.45px}
+.capability h3{font:700 17px/1.4 var(--display);letter-spacing:-.025em;margin:0 0 9px}
+.capability p{font-size:13px;line-height:1.75;color:#adbed0}
+.capability .toolline{font:500 10px/1.55 var(--mono);letter-spacing:.15px;color:#9fcaff;margin-top:15px}
+.work-section{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 78%);border-color:rgba(167,195,229,.11)}
+.work-wrap{gap:36px}.work-tabs{gap:0}
+.work-tab{padding:17px 13px;grid-template-columns:28px 1fr 14px;gap:10px;border-color:var(--line);transition:background .2s,border-color .2s,transform .2s}
+.work-tab .n{font:500 10px var(--mono);color:#8da4bd}
+.work-tab strong{font:650 12px/1.5 var(--display);letter-spacing:0}
+.work-tab small{font:500 10px/1.5 var(--mono);color:#9cafc2;margin-top:4px}
+.work-tab:hover,.work-tab.active{background:rgba(83,147,226,.1);border-color:rgba(120,181,255,.28);padding-left:16px}
+.work-tab.active strong{color:#b5d8ff}
+.case-panel{min-height:425px;padding:28px;border-radius:17px;border-color:rgba(145,183,228,.21);background:linear-gradient(145deg,rgba(17,39,67,.98),rgba(8,22,40,.99));box-shadow:0 22px 60px rgba(0,0,0,.2);transition:opacity .16s ease,transform .16s ease,border-color .2s}
+.case-panel.is-changing{opacity:.25;transform:translateY(4px)}
+.case-panel h3{font:750 clamp(24px,2.5vw,29px)/1.2 var(--display);letter-spacing:-.035em;margin:14px 0 11px}
+.case-panel>p{font-size:13px;line-height:1.85;color:#b0c2d4}
+.case-meta span:first-child,.case-meta span:last-child{font:500 10px var(--mono);letter-spacing:.55px}
+.case-meta span:first-child{color:#a4bdd8}.case-meta span:last-child{color:#92c2fb}
+.flow-title{font:500 10px var(--mono);letter-spacing:.75px;color:#9fb6ce;margin:23px 0 10px}
+.flow{gap:6px}.flow-step{padding:12px 9px;border-color:rgba(167,195,229,.17);border-radius:8px;background:rgba(255,255,255,.025);transition:transform .2s,border-color .2s}
+.flow-step:hover{transform:translateY(-2px);border-color:rgba(120,181,255,.45);background:rgba(120,181,255,.06)}
+.flow-step b{font:650 11px var(--display)}.flow-step small{font:500 9px var(--mono);color:#9db2c8}
+.flow-arrow{color:#8fc2ff}.case-bottom{border-color:var(--line)}
+.case-label{font:500 10px var(--mono);letter-spacing:.5px;color:#9db3ca}
+.case-point{font-size:11px;line-height:1.65;color:#d0dcec}.case-point i{color:#8fc2ff}
+.stack-tag{font:500 9px var(--mono);color:#c8e1ff;border-color:rgba(120,181,255,.2);background:rgba(120,181,255,.055)}
+.case-note{font-size:10px;line-height:1.7;color:#9fb2c8}.case-note span{color:#8fc2ff}
+.hunch-brand{font:700 12px var(--display)}.hunch-mark{background:#c9f27a;color:#10200f}
+.app-store-link{font:500 10px var(--mono);border-color:rgba(120,181,255,.36);color:#b6d8ff}.app-store-link:hover{background:rgba(120,181,255,.1);border-color:#78b5ff}
+.stack-section{padding-bottom:90px}.stack-layout{grid-template-columns:.68fr 1.32fr;gap:52px}
+.stack-aside p{font-size:13px;line-height:1.85;color:#aebfd1}
+.stack-groups{gap:12px}.stack-group{border-color:var(--line);border-radius:12px;background:rgba(255,255,255,.02);padding:18px 19px;transition:border-color .2s,background .2s,transform .2s}
+.stack-group:hover{border-color:rgba(120,181,255,.35);background:rgba(120,181,255,.035);transform:translateX(2px)}
+.stack-group-head h3{font:700 13px var(--display);letter-spacing:-.01em}.stack-group-head span{font:500 10px var(--mono);color:#8fa6be}
+.logo-chip{font:500 11px var(--body);color:#d1deed;border-color:rgba(167,195,229,.16);border-radius:7px;background:rgba(255,255,255,.025);padding:7px 9px;transition:transform .18s,border-color .18s,background .18s}
+.logo-chip:hover{transform:translateY(-1px);border-color:rgba(120,181,255,.42);background:rgba(120,181,255,.06)}
+.experience-band{background:rgba(255,255,255,.018);border-color:var(--line)}
+.experience-item{padding:24px 28px;border-color:var(--line)}
+.exp-number{font:500 10px var(--mono);color:#93c4ff}
+.experience-item h3{font:700 16px/1.4 var(--display);letter-spacing:-.02em;margin:12px 0 8px}
+.experience-item p{font-size:12px;line-height:1.8;color:#aebfd1}
+.cert-section{padding-top:82px}.cert-grid{gap:13px}
+.cert-card{padding:18px;border-color:var(--line);border-radius:12px;background:rgba(255,255,255,.02);transition:transform .2s,border-color .2s,background .2s}
+.cert-card:hover{transform:translateY(-3px);border-color:rgba(120,181,255,.36);background:rgba(120,181,255,.04);box-shadow:0 10px 26px rgba(0,0,0,.17)}
+.cert-mark{border-color:var(--line);border-radius:10px;background:rgba(255,255,255,.035)}
+.cert-card h3{font:650 12px/1.5 var(--display);letter-spacing:0}.cert-card p{font:500 10px var(--mono);color:#93a9c0}
+.contact{padding:82px 0 96px}
+.contact-panel{padding:42px;border-color:rgba(120,181,255,.26);border-radius:18px;background:linear-gradient(120deg,#132d4d,#0e2138 66%,#142b47);box-shadow:0 24px 70px rgba(0,0,0,.2)}
+.contact-panel:after{color:rgba(120,181,255,.045);font:800 220px var(--display);letter-spacing:-16px}
+.contact-panel h2{font:750 clamp(31px,4vw,47px)/1.12 var(--display);letter-spacing:-.045em;margin:12px 0}
+.contact-panel p{font-size:13px;line-height:1.85;color:#b0c1d3}
+.footer{border-color:var(--line);padding:23px 0;color:#91a4bb;font:500 10px var(--mono);letter-spacing:.15px}
+.footer-links{gap:19px}.footer-links a:hover{color:#9ecbff}
+/* Motion is deliberately limited to a short entrance, section reveal and interaction feedback. */
+@keyframes heroEnterBlue{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.hero-copy-column{animation:heroEnterBlue .45s ease-out both}
+.hero-art{animation:heroEnterBlue .5s .06s ease-out both}
+.reveal{opacity:1;transform:none;filter:none;transition:opacity .42s ease,transform .42s ease}
+html.js .reveal{opacity:0;transform:translateY(9px)}
+html.js .reveal.in{opacity:1;transform:none}
+html.js .capability-grid .capability,html.js .work-tabs .work-tab,html.js .cert-grid .cert-card,html.js .stack-groups .stack-group{opacity:1;transform:none}
+html.js .capability-grid.in .capability,html.js .work-wrap.in .work-tab,html.js .cert-grid.in .cert-card,html.js .stack-groups.in .stack-group{animation:cardRise .34s ease both}
+@keyframes cardRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+html.js .capability-grid.in .capability:nth-child(2),html.js .work-wrap.in .work-tab:nth-child(2),html.js .cert-grid.in .cert-card:nth-child(2){animation-delay:.035s}
+html.js .capability-grid.in .capability:nth-child(3),html.js .work-wrap.in .work-tab:nth-child(3),html.js .cert-grid.in .cert-card:nth-child(3){animation-delay:.07s}
+html.js .capability-grid.in .capability:nth-child(4),html.js .work-wrap.in .work-tab:nth-child(4){animation-delay:.105s}
+html.js .capability-grid.in .capability:nth-child(5),html.js .work-wrap.in .work-tab:nth-child(5){animation-delay:.14s}
+html.js .capability-grid.in .capability:nth-child(6),html.js .work-wrap.in .work-tab:nth-child(6){animation-delay:.175s}
+html.js .work-wrap.in .work-tab:nth-child(7){animation-delay:.21s}
+@media(max-width:950px){
+ .wrap{width:min(100% - 44px,800px)}.hero{min-height:0;padding:72px 0 58px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero-art{min-height:390px}
+ .section{padding:82px 0}.section-intro{grid-template-columns:1fr;gap:14px}.work-wrap{grid-template-columns:1fr;gap:20px}.work-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .work-tab{border:1px solid var(--line);border-radius:8px;padding:12px}.work-tab:hover,.work-tab.active{padding-left:15px}
+ .stack-layout{grid-template-columns:1fr;gap:20px}.stack-aside{position:static}.stack-aside p{max-width:650px}
+}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 34px)}.header{height:66px}.menu-toggle{display:block}
+ .nav-links{display:none;position:absolute;top:65px;left:17px;right:17px;padding:16px;background:#0d1d32;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 36px rgba(0,0,0,.35);flex-direction:column;align-items:stretch;gap:12px}
+ .nav-links.open{display:flex}.nav-links a{font-size:13px;padding:5px 0}.nav-contact{text-align:center}
+ .hero{padding:53px 0 43px}.hero h1{font-size:clamp(48px,12vw,64px);letter-spacing:-.05em;margin-top:22px}.role{font-size:19px}.hero-copy{font-size:14px;line-height:1.82}
+ .hero-actions{gap:8px}.btn{min-height:44px;padding:0 13px;font-size:11px}.quick-facts{gap:17px;margin-top:29px}.quick-fact strong{font-size:17px}.quick-fact span{font-size:9px}
+ .hero-art{min-height:318px}.hero-art:before{width:300px;height:300px}.blueprint{padding:13px;border-radius:15px}.blueprint-title h2{font-size:18px}
+ .arch-row{grid-template-columns:1fr 13px 1fr 13px 1fr;gap:3px}.arch-node{min-height:76px;padding:7px 5px}.arch-node b{font-size:9px}.arch-node small{font-size:7px}.arch-icon{width:23px;height:23px}
+ .arch-row.second{grid-template-columns:1fr 13px 1fr;width:80%}.blueprint-foot{font-size:7px}.art-caption{font-size:8px}
+ .brand-rail-inner{display:block;padding:16px 0}.rail-label{display:block;margin-bottom:12px}.brand-list{justify-content:flex-start;gap:13px 17px}.brand-item{font-size:9px}
+ .section{padding:70px 0}.section-intro{margin-bottom:28px}.section-title{font-size:clamp(31px,8.6vw,40px);letter-spacing:-.04em}.section-summary{font-size:12px}
+ .capability-grid{grid-template-columns:1fr 1fr}.capability{padding:18px 14px;min-height:205px}.capability h3{font-size:14px}.capability p{font-size:11px}.capability .toolline{font-size:8px}
+ .work-tabs{grid-template-columns:1fr 1fr;gap:6px}.work-tab{grid-template-columns:20px 1fr 10px;gap:6px;padding:10px 8px}.work-tab:hover,.work-tab.active{padding-left:10px}.work-tab strong{font-size:10px}.work-tab small{font-size:8px}
+ .case-panel{padding:18px;border-radius:14px;min-height:0}.case-panel h3{font-size:21px}.case-panel>p{font-size:12px}.flow{gap:3px}.flow-step{padding:9px 5px}.flow-step b{font-size:8px}.flow-step small{font-size:7px}.flow-arrow{font-size:9px}.case-bottom{grid-template-columns:1fr}.case-point{font-size:10px}
+ .stack-group{padding:15px}.experience-grid{grid-template-columns:1fr}.experience-item{border-right:0;border-bottom:1px solid var(--line);padding:18px 0}.experience-item:last-child{border-bottom:0}
+ .cert-grid{grid-template-columns:1fr}.contact{padding:62px 0 74px}.contact-panel{padding:25px;grid-template-columns:1fr;border-radius:15px}.contact-panel h2{font-size:32px}.contact-panel p{font-size:12px}.contact-actions{margin-top:8px}
+ .footer-inner{flex-direction:column}.footer{font-size:9px}
+}
+@media(max-width:390px){.capability-grid{grid-template-columns:1fr}.capability{min-height:0}.work-tabs{grid-template-columns:1fr}.quick-facts{gap:13px}.quick-fact span{letter-spacing:.2px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ html.js .reveal,html.js .reveal.in{opacity:1;transform:none}
+}
+
+
+/* Final responsive and contrast fixes found during viewport testing. */
+.work-tabs{width:100%;min-width:0}
+.work-tab{width:100%;min-width:0;max-width:100%;color:#cfdeef;grid-template-columns:28px minmax(0,1fr) 14px}
+.work-tab>span:nth-child(2){min-width:0}
+.work-tab strong{color:#d9e7f6;overflow-wrap:anywhere}
+.work-tab small{color:#a9bdd2;overflow-wrap:anywhere}
+.work-tab .n{color:#a1b7cf}
+.work-tab.active strong{color:#c7e1ff}
+.case-panel{width:100%;min-width:0;max-width:100%}
+img[hidden]{display:none!important}
+@media(max-width:680px){
+ .work-tabs{width:100%;min-width:0}
+ .work-tab{grid-template-columns:20px minmax(0,1fr) 10px;padding:10px 8px}
+ .case-panel{min-width:0}
+ .quick-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .quick-fact{min-width:0}
+ .quick-fact span{font-size:8px;letter-spacing:.15px;overflow-wrap:anywhere}
+}
+
+
+.image-fallback{display:inline-grid;place-items:center;flex:0 0 auto;width:17px;height:17px;border:1px solid rgba(120,181,255,.3);border-radius:5px;background:rgba(120,181,255,.1);color:#b9d9ff;font:700 7px/1 var(--mono);letter-spacing:-.2px}
+.brand-item .image-fallback{width:19px;height:19px;font-size:7px}
+.cert-mark .image-fallback{width:24px;height:24px;border-radius:7px;font-size:8px}
+
+
+/* Resume-aligned professional experience */
+.experience-list{display:grid;gap:16px;max-width:1000px}
+.experience-entry{padding:25px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.experience-entry:hover{transform:translateY(-3px);border-color:rgba(91,157,255,.42);background:rgba(65,130,220,.055)}
+.experience-entry-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:12px}
+.experience-entry h3{font:700 clamp(17px,2vw,21px)/1.35 var(--display);letter-spacing:-.025em;margin:7px 0 0;color:var(--text)}
+.experience-location{font:11px var(--mono);color:var(--muted);text-align:right;white-space:nowrap;padding-top:5px}
+.experience-entry ul{margin:12px 0 17px;padding-left:19px;color:var(--muted);font-size:13px;line-height:1.8}
+.experience-entry li{padding-left:4px;margin:4px 0}
+.experience-tags{display:flex;flex-wrap:wrap;gap:7px}
+.experience-tags span{font:9px var(--mono);letter-spacing:.04em;color:#b9d5ff;border:1px solid rgba(91,157,255,.22);background:rgba(57,125,218,.09);padding:6px 8px;border-radius:5px}
+.client-note{padding:15px 18px;border-left:2px solid var(--blue,#5b9dff);background:rgba(255,255,255,.025);color:var(--muted);font-size:12px;line-height:1.7}
+.client-note strong{color:var(--text)}
+@media(max-width:600px){.experience-entry{padding:19px 17px}.experience-entry-top{display:block}.experience-location{text-align:left;display:block;margin-top:7px;white-space:normal}.experience-entry ul{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.experience-entry{transition:none}.experience-entry:hover{transform:none}}
+
+
+/* Hunch case-study outcome: clear, compact and responsive metric callout. */
+.case-metric{display:flex;align-items:center;gap:15px;margin:19px 0 7px;padding:13px 16px;border:1px solid rgba(120,181,255,.28);border-radius:11px;background:linear-gradient(100deg,rgba(55,119,195,.16),rgba(255,255,255,.025));}
+.case-metric>strong{font:800 30px/1 var(--display);letter-spacing:-.06em;color:#a8d0ff;text-shadow:0 0 24px rgba(120,181,255,.16)}
+.case-metric>span{display:grid;gap:2px}
+.case-metric b{font:650 11px/1.4 var(--display);color:#e2efff}
+.case-metric small{font:500 9px/1.5 var(--mono);color:#9db6d2}
+@media(max-width:480px){.case-metric{padding:12px 13px}.case-metric>strong{font-size:27px}.case-metric b{font-size:10px}.case-metric small{font-size:8px}}
+
+/* Grouped Hunch case-study details: scannable sections rather than a wall of bullets. */
+
+.case-point{font-size:12px;line-height:1.58;color:#c0cee0}
+.case-point-group>b{font-size:12px;color:#d7e7fb}
+.stack-tag{font-size:9px;padding:6px 9px;color:#b9d5f5;border-color:rgba(120,181,255,.2);background:rgba(120,181,255,.045)}
+@media(max-width:560px){.case-meta{align-items:flex-start;flex-direction:column;gap:7px}.case-point{font-size:11.5px}.case-point-group>b{font-size:11.5px}.stack-tag{font-size:8.5px}}
+
+.case-point-group{display:grid;gap:7px;margin:0 0 13px}
+.case-point-group:last-child{margin-bottom:0}
+.case-point-group>b{font:650 10px/1.4 var(--display);color:#c8dcf5;letter-spacing:.01em;margin-bottom:1px}
+@media(max-width:560px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.flow-arrow{display:none}.flow-step:last-child:nth-child(odd){grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+<div class="top-progress" aria-hidden="true"><span id="progress"></span></div>
+<header class="header">
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="Akhil Jain home"><span class="brand-mark">AJ</span><span class="brand-name">AKHIL<span>.</span>JAIN</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+   <a href="#expertise">Expertise</a><a href="#work">Case studies</a><a href="#stack">Tech stack</a><a href="#experience">Experience</a><a href="#journey">Approach</a><a href="#credentials">Credentials</a><a class="nav-contact" href="#contact">Let's connect ↗</a>
+  </nav>
+ </div>
+</header>
+<main id="home">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div class="hero-copy-column">
+   <div class="availability"><i></i> OPEN TO SENIOR DEVOPS / PLATFORM CONVERSATIONS</div>
+   <h1>Akhil Jain<span>.</span></h1>
+   <p class="role">Senior DevOps &amp; Cloud Platform Engineer</p>
+   <p class="hero-copy">Senior DevOps and Cloud Infrastructure Engineer with 7+ years of experience across <strong>AWS, GCP, Kubernetes, Terraform and CI/CD engineering</strong>. I build governed cloud foundations, automate infrastructure and delivery workflows, and improve production reliability through observability and operational engineering.</p>
+   <div class="hero-actions">
+    <a class="btn btn-primary" href="#work">Explore selected work <span>↘</span></a>
+    <a class="btn" href="https://www.linkedin.com/in/akhil-jain-83444b106" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a>
+    <a class="btn" href="mailto:akhiljain26845@gmail.com">Email me ✉</a>
+   </div>
+   <div class="quick-facts">
+    <div class="quick-fact"><strong>7+ years</strong><span>Engineering experience</span></div>
+    <div class="quick-fact"><strong>AWS · GCP</strong><span>Core cloud platforms</span></div>
+    <div class="quick-fact"><strong>IaC · GitOps</strong><span>Engineering focus</span></div>
+   </div>
+  </div>
+  <div class="hero-art" aria-label="Illustrative cloud platform engineering map">
+   <div class="art-grid"></div>
+   <div class="blueprint">
+    <div class="blueprint-top"><span>PLATFORM ENGINEERING / MAP 01</span><span>● SYSTEM VIEW</span></div>
+    <div class="blueprint-title"><h2>From code<br>to <span style="color:var(--mint)">cloud.</span></h2><small>REFERENCE WORKFLOW</small></div>
+    <div class="arch-row">
+     <div class="arch-node"><span class="arch-icon">01</span><b>Source</b><small>Git · CI events</small></div><div class="arch-arrow">→</div>
+     <div class="arch-node"><span class="arch-icon">02</span><b>Automate</b><small>Terraform · AAP</small></div><div class="arch-arrow">→</div>
+     <div class="arch-node"><span class="arch-icon">03</span><b>Platform</b><small>AWS · GCP</small></div>
+    </div>
+    <div class="arch-connector"></div>
+    <div class="arch-row second">
+     <div class="arch-node"><span class="arch-icon">04</span><b>Run</b><small>EKS · GKE · ECS</small></div><div class="arch-arrow">→</div>
+     <div class="arch-node"><span class="arch-icon">05</span><b>Observe</b><small>Metrics · SLOs</small></div>
+    </div>
+    <div class="blueprint-foot"><span>DESIGN / SHIP / OPERATE</span><strong>REPEATABLE BY DESIGN ↗</strong></div>
+   </div>
+   <div class="art-caption">A SYSTEMS-THINKING APPROACH · NOT A LIVE DASHBOARD</div>
+  </div>
+ </div>
+</section>
+
+<div class="brand-rail">
+ <div class="wrap brand-rail-inner">
+  <span class="rail-label">Part of my day-to-day toolkit</span>
+  <div class="brand-list">
+   <span class="brand-item"><img src="https://cdn.simpleicons.org/amazonaws/FF9900" alt="">AWS</span>
+   <span class="brand-item"><img src="https://cdn.simpleicons.org/googlecloud/4285F4" alt="">Google Cloud</span>
+   <span class="brand-item"><img src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="">Kubernetes</span>
+   <span class="brand-item"><img src="https://cdn.simpleicons.org/terraform/844FBA" alt="">Terraform</span>
+   <span class="brand-item"><img src="https://cdn.simpleicons.org/jenkins/D24939" alt="">Jenkins</span>
+   <span class="brand-item"><img src="https://cdn.simpleicons.org/argo/EF7B4D" alt="">ArgoCD</span>
+   <span class="brand-item"><img src="https://cdn.simpleicons.org/datadog/632CA6" alt="">Datadog</span>
+  </div>
+ </div>
+</div>
+
+<section class="section" id="expertise">
+ <div class="wrap">
+  <div class="section-intro reveal">
+   <div><div class="kicker">01 / What I bring</div><h2 class="section-title">Engineering the layers<br><span>behind great software.</span></h2></div>
+   <p class="section-summary">My work spans the cloud platform lifecycle — from account foundations and infrastructure provisioning to deployment automation, operational tooling and service visibility.</p>
+  </div>
+  <div class="capability-grid reveal">
+   <article class="capability"><div class="capability-head"><span class="capability-num">01 — CLOUD FOUNDATIONS</span><span class="capability-icon">☁</span></div><h3>Cloud architecture &amp; governance</h3><p>AWS multi-account environments, Control Tower, AFT, Organizations, IAM, networking and core compute services.</p><div class="toolline">AWS · CONTROL TOWER · AFT</div></article>
+   <article class="capability"><div class="capability-head"><span class="capability-num">02 — INFRASTRUCTURE</span><span class="capability-icon">⌘</span></div><h3>Infrastructure as Code</h3><p>Terraform modules, remote state and repeatable provisioning patterns for consistent infrastructure across environments.</p><div class="toolline">TERRAFORM · PACKER</div></article>
+   <article class="capability"><div class="capability-head"><span class="capability-num">03 — RUNTIME</span><span class="capability-icon">◈</span></div><h3>Containers &amp; orchestration</h3><p>Container platforms and application operations across EKS and GKE using Kubernetes, Docker, Helm and Kustomize.</p><div class="toolline">KUBERNETES · DOCKER · HELM</div></article>
+   <article class="capability"><div class="capability-head"><span class="capability-num">04 — DELIVERY</span><span class="capability-icon">↗</span></div><h3>CI/CD &amp; GitOps</h3><p>Automated software delivery with pipeline design, container publishing, deployment workflows and declarative release practices.</p><div class="toolline">JENKINS · GITHUB ACTIONS · GITLAB · ARGOCD</div></article>
+   <article class="capability"><div class="capability-head"><span class="capability-num">05 — AUTOMATION</span><span class="capability-icon">⚙</span></div><h3>Operations &amp; IAM automation</h3><p>Ansible and AAP workflows for AWS IAM lifecycle tasks, including ServiceNow-integrated request automation.</p><div class="toolline">ANSIBLE · AAP · AWS IAM</div></article>
+   <article class="capability"><div class="capability-head"><span class="capability-num">06 — RELIABILITY</span><span class="capability-icon">◉</span></div><h3>Monitoring &amp; observability</h3><p>Dashboards, telemetry and service indicators to understand availability, latency, error rates and platform health.</p><div class="toolline">DATADOG · PROMETHEUS · GRAFANA · OTEL</div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section work-section" id="work">
+ <div class="wrap">
+  <div class="section-intro reveal">
+   <div><div class="kicker">02 / Selected engineering work</div><h2 class="section-title">Real workflows.<br><span>Clear engineering.</span></h2></div>
+   <p class="section-summary">A closer look at the systems and automation patterns I have worked with. Select a case study to explore its flow, scope and technology choices.</p>
+  </div>
+  <div class="work-wrap reveal">
+   <div class="work-tabs" role="tablist" aria-label="Engineering case studies">
+    <button class="work-tab active" id="caseTab-hunch" role="tab" aria-selected="true" aria-controls="casePanel" data-case="hunch"><span class="n">01</span><span><strong>Hunch — multi-cloud platform</strong><small>AWS · GCP · Platform · CI/CD</small></span><span class="arr">↗</span></button>
+    <button class="work-tab" id="caseTab-aft" role="tab" aria-selected="false" aria-controls="casePanel" data-case="aft"><span class="n">02</span><span><strong>AWS account foundations</strong><small>Control Tower · AFT · Terraform</small></span><span class="arr">↗</span></button>
+    <button class="work-tab" id="caseTab-iam" role="tab" aria-selected="false" aria-controls="casePanel" data-case="iam"><span class="n">03</span><span><strong>IAM self-service automation</strong><small>ServiceNow · AAP · AWS IAM</small></span><span class="arr">↗</span></button>
+    <button class="work-tab" id="caseTab-pipeline" role="tab" aria-selected="false" aria-controls="casePanel" data-case="pipeline"><span class="n">04</span><span><strong>Container delivery pipeline</strong><small>GitHub · Jenkins · ECR</small></span><span class="arr">↗</span></button>
+    <button class="work-tab" id="caseTab-gitops" role="tab" aria-selected="false" aria-controls="casePanel" data-case="gitops"><span class="n">05</span><span><strong>GitOps application delivery</strong><small>ArgoCD · Kubernetes · Helm</small></span><span class="arr">↗</span></button>
+    <button class="work-tab" id="caseTab-observe" role="tab" aria-selected="false" aria-controls="casePanel" data-case="observe"><span class="n">06</span><span><strong>Observability &amp; SLOs</strong><small>Prometheus · Grafana · OTel</small></span><span class="arr">↗</span></button>
+    <button class="work-tab" id="caseTab-ami" role="tab" aria-selected="false" aria-controls="casePanel" data-case="ami"><span class="n">07</span><span><strong>Golden AMI management</strong><small>Packer · EC2 · image standards</small></span><span class="arr">↗</span></button>
+   </div>
+   <article class="case-panel" id="casePanel" role="tabpanel" aria-labelledby="caseTab-hunch" aria-live="polite">
+    <div class="case-meta"><span>FEATURED PROJECT / 01</span><span class="hunch-brand"><span class="hunch-mark">↗</span> HUNCH</span></div>
+    <h3>Building and scaling a multi-cloud product platform</h3>
+    <p>Core engineering contributor across the product’s platform foundations and ongoing scale-up. Work spanned AWS and GCP infrastructure, multi-region architecture, ECS/EKS operations, GCP services including Vertex AI, developer tooling, automation, release engineering and cost optimisation.</p>
+    <div class="case-metric" aria-label="50 percent improvement in core API latency through service discovery"><strong>50%</strong><span><b>Improvement in core API performance</b><small>After implementing service-discovery mechanisms</small></span></div>
+    <div class="flow-title">Platform engineering at a glance</div>
+    <div class="flow">
+     <div class="flow-step"><b>Product &amp; APIs</b><small>Service discovery</small></div><span class="flow-arrow">→</span>
+     <div class="flow-step"><b>AWS + GCP</b><small>Multi-region cloud</small></div><span class="flow-arrow">→</span>
+     <div class="flow-step"><b>ECS / EKS</b><small>Helm · workloads</small></div><span class="flow-arrow">→</span>
+     <div class="flow-step"><b>CI/CD</b><small>Apps · store releases</small></div><span class="flow-arrow">→</span>
+     <div class="flow-step"><b>Operate</b><small>Monitor · optimise</small></div>
+    </div>
+    <div class="case-bottom">
+     <div><div class="case-label">My engineering contribution</div><div class="case-points">
+      <div class="case-point-group"><b>Multi-cloud architecture</b>
+       <div class="case-point"><i>↗</i> Contributed to early platform design and foundational infrastructure across AWS and GCP, including a multi-region setup.</div>
+       <div class="case-point"><i>↗</i> Supported application and platform workload migration activities in GCP environments.</div>
+      </div>
+      <div class="case-point-group"><b>Container platforms &amp; delivery</b>
+       <div class="case-point"><i>↗</i> Worked extensively with Amazon ECS and EKS to deploy, operate and scale containerised workloads; created and maintained Helm charts.</div>
+       <div class="case-point"><i>↗</i> Built CI/CD workflows for application delivery across environments, including release automation for Android and iOS app-store deployments.</div>
+      </div>
+      <div class="case-point-group"><b>GCP engineering &amp; cost optimisation</b>
+       <div class="case-point"><i>↗</i> Worked with Vertex AI on GCP and created service accounts with appropriate IAM roles for service access.</div>
+       <div class="case-point"><i>↗</i> Performed GCP query tuning and monitored GCP workloads and services to support performance and operational visibility.</div>
+       <div class="case-point"><i>↗</i> Cleaned up unused GCP resources to reduce cloud infrastructure costs.</div>
+      </div>
+      <div class="case-point-group"><b>Automation &amp; developer enablement</b>
+       <div class="case-point"><i>↗</i> Set up GitHub organisation configuration and repository rules, and built Python automation for recurring engineering tasks.</div>
+       <div class="case-point"><i>↗</i> Partnered with developers to configure Algolia search integration.</div>
+       <div class="case-point"><i>↗</i> Worked with Android and Apple developer accounts and release processes to support deployments to their app stores.</div>
+      </div>
+      <div class="case-point-group"><b>API performance</b>
+       <div class="case-point"><i>↗</i> Implemented service-discovery mechanisms that improved core API performance by 50%.</div>
+      </div>
+     </div></div>
+     <div><div class="case-label">Technology</div><div class="case-stack">
+      <span class="stack-tag">AWS</span><span class="stack-tag">GCP</span><span class="stack-tag">VERTEX AI</span><span class="stack-tag">EC2</span><span class="stack-tag">ECS</span><span class="stack-tag">EKS</span><span class="stack-tag">HELM</span><span class="stack-tag">MULTI-REGION</span><span class="stack-tag">TERRAFORM</span><span class="stack-tag">DOCKER</span><span class="stack-tag">DOCKER COMPOSE</span><span class="stack-tag">GLOBAL ACCELERATOR</span><span class="stack-tag">CLOUDFRONT</span><span class="stack-tag">LOAD BALANCERS</span><span class="stack-tag">AUTO SCALING</span><span class="stack-tag">CLOUDWATCH</span><span class="stack-tag">GCP IAM</span><span class="stack-tag">SERVICE ACCOUNTS</span><span class="stack-tag">QUERY TUNING</span><span class="stack-tag">GITHUB ACTIONS</span><span class="stack-tag">CODEBUILD</span><span class="stack-tag">GITHUB RULES</span><span class="stack-tag">PYTHON</span><span class="stack-tag">ALGOLIA</span><span class="stack-tag">DATADOG</span><span class="stack-tag">NEW RELIC</span><span class="stack-tag">ANDROID / IOS RELEASES</span>
+     </div></div>
+    </div>
+    <div class="case-note"><span>ⓘ</span><span>Hunch is available on the Apple App Store. This summary reflects Akhil’s individual contributions within the engineering team and does not imply sole ownership of the product or architecture.</span></div>
+    <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="muted" style="font:10px var(--mono)">PRODUCT: HUNCH · SOCIAL NETWORKING</span><a class="app-store-link" href="https://apps.apple.com/in/app/hunch-dating-app-vibe-meet/id6444654663" target="_blank" rel="noopener noreferrer"> VIEW ON APP STORE ↗</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section stack-section" id="stack">
+ <div class="wrap">
+  <div class="stack-layout">
+   <div class="stack-aside reveal"><div class="kicker">03 / Technology map</div><h2 class="section-title">Tools for the<br><span>work that matters.</span></h2><p>A categorized view of the technologies across my cloud, automation, delivery and observability experience.</p></div>
+   <div class="stack-groups reveal">
+    <div class="stack-group"><div class="stack-group-head"><h3>☁ Cloud &amp; infrastructure</h3><span>01 / CLOUD</span></div><div class="logo-grid">
+     <span class="logo-chip"><img src="https://cdn.simpleicons.org/amazonaws/FF9900" alt="">AWS</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/googlecloud/4285F4" alt="">Google Cloud</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/microsoftazure/0078D4" alt="">Azure · exposure</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/terraform/844FBA" alt="">Terraform</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/packer/02A8EF" alt="">Packer</span>
+    </div></div>
+    <div class="stack-group"><div class="stack-group-head"><h3>⎈ Containers &amp; orchestration</h3><span>02 / PLATFORM</span></div><div class="logo-grid">
+     <span class="logo-chip"><img src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="">Kubernetes</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="">Docker</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/helm/0F1689" alt="">Helm</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/kustomize/326CE5" alt="">Kustomize</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/amazoneks/FF9900" alt="">EKS</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/googlekubernetesengine/4285F4" alt="">GKE</span>
+    </div></div>
+    <div class="stack-group"><div class="stack-group-head"><h3>⚙ Automation &amp; delivery</h3><span>03 / DELIVERY</span></div><div class="logo-grid">
+     <span class="logo-chip"><img src="https://cdn.simpleicons.org/jenkins/D24939" alt="">Jenkins</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="">GitHub Actions</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/gitlab/FC6D26" alt="">GitLab CI/CD</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/circleci/FFFFFF" alt="">CircleCI</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/argo/EF7B4D" alt="">ArgoCD</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/ansible/EE0000" alt="">Ansible / AAP</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/python/3776AB" alt="">Python</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/gnubash/4EAA25" alt="">Shell</span>
+    </div></div>
+    <div class="stack-group"><div class="stack-group-head"><h3>◉ Observability &amp; operations</h3><span>04 / RELIABILITY</span></div><div class="logo-grid">
+     <span class="logo-chip"><img src="https://cdn.simpleicons.org/datadog/632CA6" alt="">Datadog</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/grafana/F46800" alt="">Grafana</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/prometheus/E6522C" alt="">Prometheus</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/opentelemetry/FFFFFF" alt="">OpenTelemetry</span><span class="logo-chip"><img src="https://cdn.simpleicons.org/newrelic/1CE783" alt="">New Relic</span>
+    </div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="experience">
+ <div class="wrap">
+  <div class="section-intro reveal">
+   <div><div class="kicker">03 / Professional experience</div><h2 class="section-title">Platforms built.<br><span>Operations strengthened.</span></h2></div>
+   <p class="section-summary">Selected enterprise platform and product-engineering experience across banking, healthcare, energy and digital commerce. Client identities are intentionally kept confidential.</p>
+  </div>
+  <div class="experience-list reveal">
+   <article class="experience-entry"><div class="experience-entry-top"><div><span class="exp-number">01 / BANKING</span><h3>Senior DevOps Engineer — Enterprise Banking</h3></div><span class="experience-location">Platform Operations</span></div><ul><li>Supported on-premises infrastructure for enterprise banking applications and managed SSL/TLS certificate generation and renewals.</li><li>Maintained Java Spring Boot application configuration, including Gradle and environment-specific properties.</li><li>Troubleshot Kubernetes workloads, deployments, services, ingress and configuration issues.</li><li>Implemented production change requests within enterprise change-management processes.</li><li>Built and maintained Grafana dashboards using Prometheus metrics for application and infrastructure monitoring.</li></ul><div class="experience-tags"><span>KUBERNETES</span><span>GRAFANA</span><span>PROMETHEUS</span><span>SSL/TLS</span><span>JAVA APP OPS</span></div></article>
+   <article class="experience-entry"><div class="experience-entry-top"><div><span class="exp-number">02 / HEALTHCARE</span><h3>Senior DevOps Engineer — Healthcare Technology</h3></div><span class="experience-location">Platform Engineering</span></div><ul><li>Optimized CI/CD pipelines using GitHub Actions and AWS CodePipeline for Java applications.</li><li>Improved Dockerfiles using Golden Images and multi-stage container builds.</li><li>Optimized Helm charts supporting multiple microservices.</li><li>Tracked vulnerabilities, coordinated remediation with developers and prepared weekly stakeholder updates.</li></ul><div class="experience-tags"><span>GITHUB ACTIONS</span><span>AWS CODEPIPELINE</span><span>DOCKER</span><span>HELM</span><span>VULNERABILITY MANAGEMENT</span></div></article>
+   <article class="experience-entry"><div class="experience-entry-top"><div><span class="exp-number">03 / ENERGY &amp; UTILITIES</span><h3>DevOps Engineer — Energy &amp; Cloud Infrastructure</h3></div><span class="experience-location">Cloud Governance</span></div><ul><li>Contributed to AWS Control Tower landing-zone design, security foundations and application migration.</li><li>Developed Terraform for infrastructure provisioning across multiple AWS accounts.</li><li>Configured Jenkins pipelines using Configuration as Code (CasC) and Job DSL.</li><li>Created hardened Golden AMIs with HashiCorp Packer.</li><li>Implemented AWS Access Analyzer and Service Control Policies to strengthen access governance and account guardrails.</li></ul><div class="experience-tags"><span>AWS CONTROL TOWER</span><span>TERRAFORM</span><span>JENKINS CASC / DSL</span><span>PACKER</span><span>IAM</span><span>SCP</span></div></article>
+   <article class="experience-entry"><div class="experience-entry-top"><div><span class="exp-number">04 / PRODUCT &amp; CLOUD</span><h3>DevOps Engineer — Consumer Web Platform</h3></div><span class="experience-location">Product Infrastructure</span></div><ul><li>Worked with AWS infrastructure for scalable web applications, including EC2, EKS, Global Accelerator, CloudWatch, load balancing, Auto Scaling Groups and CloudFront.</li></ul><div class="experience-tags"><span>AWS</span><span>EC2</span><span>EKS</span><span>CLOUDWATCH</span><span>CLOUDFRONT</span><span>GLOBAL ACCELERATOR</span></div></article>
+   <div class="client-note"><strong>Additional sector exposure:</strong> Luxury e-commerce and digital commerce platforms.</div>
+  </div>
+ </div>
+</section>
+
+<div class="experience-band" id="journey">
+ <div class="wrap experience-grid">
+  <article class="experience-item reveal"><div class="exp-number">01 / FOUNDATION</div><h3>Build secure foundations</h3><p>Organize accounts, identity, access and infrastructure so cloud environments are governed and repeatable.</p></article>
+  <article class="experience-item reveal"><div class="exp-number">02 / ENABLE DELIVERY</div><h3>Make releases dependable</h3><p>Connect source control, CI pipelines, registries and deployment tooling into a dependable path to production.</p></article>
+  <article class="experience-item reveal"><div class="exp-number">03 / OPERATE BETTER</div><h3>Make systems observable</h3><p>Use metrics, dashboards and telemetry to understand service behavior and guide reliability improvements.</p></article>
+ </div>
+</div>
+
+<section class="section cert-section" id="credentials">
+ <div class="wrap">
+  <div class="section-intro reveal">
+   <div><div class="kicker">04 / Professional credentials</div><h2 class="section-title">Learning that supports<br><span>the practice.</span></h2></div>
+   <p class="section-summary">Credentials spanning cloud architecture, CI/CD and Microsoft database technologies.</p>
+  </div>
+  <div class="cert-grid reveal">
+   <article class="cert-card"><div class="cert-mark"><img src="https://cdn.simpleicons.org/amazonaws/FF9900" alt="AWS"></div><div><h3>AWS Certified Solutions Architect</h3><p>AMAZON WEB SERVICES</p></div></article>
+   <article class="cert-card"><div class="cert-mark"><img src="https://cdn.simpleicons.org/gitlab/FC6D26" alt="GitLab"></div><div><h3>GitLab Certified CI/CD Associate</h3><p>GITLAB</p></div></article>
+   <article class="cert-card"><div class="cert-mark"><img src="https://cdn.simpleicons.org/microsoft/5E5E5E" alt="Microsoft"></div><div><h3>Microsoft Database Professional</h3><p>MICROSOFT</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="contact-panel reveal">
+   <div><div class="kicker">05 / Start a conversation</div><h2>Let's build something<br><span style="color:var(--mint)">reliable together.</span></h2><p>Interested in senior DevOps, Cloud Engineering or Platform Engineering opportunities, and conversations about cloud automation, Kubernetes and delivery platforms.</p></div>
+   <div class="contact-actions">
+    <a class="btn btn-primary" href="mailto:akhiljain26845@gmail.com">✉ Email Akhil</a>
+    <a class="btn" href="https://www.linkedin.com/in/akhil-jain-83444b106" target="_blank" rel="noopener noreferrer">in&nbsp; LinkedIn</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> AKHIL JAIN · DEVOPS &amp; CLOUD PLATFORM ENGINEER</span><span class="footer-links"><a href="mailto:akhiljain26845@gmail.com">EMAIL</a><a href="https://www.linkedin.com/in/akhil-jain-83444b106" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="#home">BACK TO TOP ↑</a></span></div></footer>
+
+<script>
+const caseData={
+ hunch:{n:"01",category:"MULTI-CLOUD PLATFORM ENGINEERING",title:"Building and scaling a multi-cloud product platform",desc:"Core engineering contributor across the product’s platform foundations and ongoing scale-up. Work spanned AWS and GCP infrastructure, multi-region architecture, ECS/EKS operations, GCP services including Vertex AI, developer tooling, automation, release engineering and cost optimisation.",metric:{value:"50%",label:"Improvement in core API performance",detail:"After implementing service-discovery mechanisms"},flow:[["Product & APIs","Service discovery"],["AWS + GCP","Multi-region cloud"],["ECS / EKS","Helm · workloads"],["CI/CD","Apps · store releases"],["Operate","Monitor · optimise"]],groups:[{title:"Multi-cloud architecture",points:["Contributed to early platform design and foundational infrastructure across AWS and GCP, including a multi-region setup.","Supported application and platform workload migration activities in GCP environments."]},{title:"Container platforms & delivery",points:["Worked extensively with Amazon ECS and EKS to deploy, operate and scale containerised workloads; created and maintained Helm charts.","Built CI/CD workflows for application delivery across environments, including release automation for Android and iOS app-store deployments."]},{title:"GCP engineering & cost optimisation",points:["Worked with Vertex AI on GCP and created service accounts with appropriate IAM roles for service access.","Performed GCP query tuning and monitored GCP workloads and services to support performance and operational visibility.","Cleaned up unused GCP resources to reduce cloud infrastructure costs."]},{title:"Automation & developer enablement",points:["Set up GitHub organisation configuration and repository rules, and built Python automation for recurring engineering tasks.","Partnered with developers to configure Algolia search integration.","Worked with Android and Apple developer accounts and release processes to support deployments to their app stores."]},{title:"API performance",points:["Implemented service-discovery mechanisms that improved core API performance by 50%."]}],stack:["AWS","GCP","VERTEX AI","EC2","ECS","EKS","HELM","MULTI-REGION","TERRAFORM","DOCKER","DOCKER COMPOSE","GLOBAL ACCELERATOR","CLOUDFRONT","LOAD BALANCERS","AUTO SCALING","CLOUDWATCH","GCP IAM","SERVICE ACCOUNTS","QUERY TUNING","GITHUB ACTIONS","CODEBUILD","GITHUB RULES","PYTHON","ALGOLIA","DATADOG","NEW RELIC","ANDROID / IOS RELEASES"],note:"This case study summarises Akhil’s contributions within the product engineering team. It does not imply sole ownership of the product or architecture."},
+ aft:{n:"02",category:"CLOUD GOVERNANCE",title:"Multi-account AWS foundations",desc:"Working with AWS Control Tower and Account Factory for Terraform to support governed, repeatable account provisioning and baseline infrastructure across environments.",flow:[["Control Tower","Landing zone"],["AFT","Account request"],["Terraform","Customizations"],["AWS account","Baseline setup"]],points:["Multi-account governance patterns","Reusable Terraform foundations","Consistent account provisioning"],stack:["CONTROL TOWER","AFT","ORGANIZATIONS","TERRAFORM"],note:"Account vending and baseline setup can be illustrated in more detail with a sanitized architecture diagram from the actual environment."},
+ iam:{n:"03",category:"ENTERPRISE AUTOMATION",title:"ServiceNow + AAP IAM automation",desc:"An enterprise request workflow connecting ServiceNow to Ansible Automation Platform for AWS IAM user and policy lifecycle operations, with status feedback to the originating ticket.",flow:[["ServiceNow","Request form"],["AAP webhook","Trigger"],["Job template","Validate & run"],["AWS IAM","User / policy"],["Ticket","Status update"]],points:["Request payload and workflow routing","AAP job templates for IAM operations","Validation, status and ticket feedback"],stack:["SERVICENOW","AAP","ANSIBLE","AWS IAM"],note:"A production design should include approval gates, authorization checks, idempotency, audit logs, retries and clear failure handling."},
+ pipeline:{n:"04",category:"CONTINUOUS DELIVERY",title:"Container build & release pipeline",desc:"Automated application delivery connecting source-control events with Docker builds, Amazon ECR publishing and deployment workflows across ECS and Kubernetes environments.",flow:[["Git event","Commit / release"],["Jenkins","Build & test"],["Docker","Image build"],["ECR","Publish image"],["ECS / EKS","Deploy"]],points:["Docker build and image publishing to ECR","Release-triggered production workflows","Automated deployment and rollout processes"],stack:["JENKINS","GITHUB","DOCKER","ECR","ECS / EKS"],note:"The deployment path can be extended with image scanning, deployment approvals, health checks and automated rollback policies."},
+ gitops:{n:"05",category:"DECLARATIVE DELIVERY",title:"GitOps application delivery",desc:"Git-based desired-state management using ArgoCD to reconcile Kubernetes workloads and keep application deployments declarative and reviewable.",flow:[["Git repo","Desired state"],["ArgoCD","Detect drift"],["Sync","Apply config"],["Kubernetes","Run workloads"]],points:["Declarative application configuration","ArgoCD sync and reconciliation","Helm and Kustomize deployment patterns"],stack:["ARGOCD","KUBERNETES","HELM","KUSTOMIZE"],note:"Environment promotion and sync policies should be defined according to application criticality and release controls."},
+ observe:{n:"06",category:"RELIABILITY ENGINEERING",title:"Monitoring, metrics & SLO visibility",desc:"Operational visibility using Prometheus, Grafana, Datadog and OpenTelemetry, with attention to availability, latency, error rates and infrastructure health.",flow:[["Services","Telemetry"],["Prometheus","Collect"],["Grafana","Visualize"],["SLI / SLO","Understand"]],points:["PromQL for service and infrastructure metrics","Availability, latency and error-rate indicators","Dashboards and telemetry collection"],stack:["PROMETHEUS","PROMQL","GRAFANA","DATADOG","OTEL"],note:"Useful dashboards should connect service indicators to meaningful user journeys and actionable alert thresholds."},
+ ami:{n:"07",category:"IMAGE ENGINEERING",title:"Standardized Golden AMI workflow",desc:"Using HashiCorp Packer as part of a repeatable image-management approach for consistent and security-focused EC2 provisioning.",flow:[["Base image","Select source"],["Packer","Build"],["Validation","Verify"],["Golden AMI","Version & use"]],points:["Repeatable image creation","Standardized machine configuration","Consistent EC2 provisioning foundations"],stack:["PACKER","AWS EC2","GOLDEN AMI","AUTOMATION"],note:"A mature image pipeline can include hardening baselines, vulnerability checks, validation, versioning and image retirement."}
+};
+let caseRenderTimer;
+function renderCase(key){
+ const d=caseData[key];if(!d)return;
+ document.querySelectorAll(".work-tab").forEach(b=>{const active=b.dataset.case===key;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});
+ const panel=document.getElementById("casePanel");
+ panel.setAttribute("aria-labelledby",`caseTab-${key}`);
+ panel.classList.add("is-changing");
+ window.clearTimeout(caseRenderTimer);
+ caseRenderTimer=window.setTimeout(()=>{panel.innerHTML=`<div class="case-meta"><span>CASE STUDY / ${d.n}</span><span>✳ ${d.category}</span></div><h3>${d.title}</h3><p>${d.desc}</p>${d.metric?`<div class="case-metric" aria-label="${d.metric.value} ${d.metric.label}"><strong>${d.metric.value}</strong><span><b>${d.metric.label}</b><small>${d.metric.detail}</small></span></div>`:""}<div class="flow-title">High-level workflow</div><div class="flow">${d.flow.map((step,i)=>`${i?'<span class="flow-arrow">→</span>':''}<div class="flow-step"><b>${step[0]}</b><small>${step[1]}</small></div>`).join("")}</div><div class="case-bottom"><div><div class="case-label">Engineering focus</div><div class="case-points">${d.groups?d.groups.map(g=>`<div class="case-point-group"><b>${g.title}</b>${g.points.map(x=>`<div class="case-point"><i>↗</i>${x}</div>`).join("")}</div>`).join(""):d.points.map(x=>`<div class="case-point"><i>↗</i>${x}</div>`).join("")}</div></div><div><div class="case-label">Technology</div><div class="case-stack">${d.stack.map(x=>`<span class="stack-tag">${x}</span>`).join("")}</div></div></div><div class="case-note"><span>ⓘ</span><span>${d.note}</span></div>${key==="hunch"?`<div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="muted" style="font:9px &quot;IBM Plex Mono&quot;,monospace">PRODUCT: HUNCH · SOCIAL NETWORKING</span><a class="app-store-link" href="https://apps.apple.com/in/app/hunch-dating-app-vibe-meet/id6444654663" target="_blank" rel="noopener noreferrer"> VIEW ON APP STORE ↗</a></div>`:""}`;panel.classList.remove("is-changing");},160);
+}
+document.querySelectorAll(".work-tab").forEach((b,i,all)=>{
+ b.addEventListener("click",()=>renderCase(b.dataset.case));
+ b.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowRight"||e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();const delta=(e.key==="ArrowDown"||e.key==="ArrowRight")?1:-1;const next=all[(i+delta+all.length)%all.length];next.focus();renderCase(next.dataset.case)}});
+});
+const menu=document.getElementById("menuToggle"),nav=document.getElementById("navLinks");
+menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰"});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}));
+// Keep logo slots polished if an optional third-party logo CDN is unavailable.
+const logoInitials={"AWS":"AWS","Google Cloud":"GC","Kubernetes":"K8S","Terraform":"TF","Jenkins":"JK","ArgoCD":"AR","Datadog":"DD","Azure · exposure":"AZ","Packer":"PK","Docker":"DK","Helm":"HM","Kustomize":"KS","EKS":"EKS","GKE":"GKE","GitHub Actions":"GH","GitLab CI/CD":"GL","CircleCI":"CC","Ansible / AAP":"AAP","Python":"PY","Shell":"SH","Grafana":"GF","Prometheus":"PM","OpenTelemetry":"OT","New Relic":"NR","GitLab":"GL","Microsoft":"MS"};
+document.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{
+ const holder=img.parentElement, label=(img.alt||holder.textContent||"").trim().replace(/\s+/g," ");
+ img.hidden=true;img.setAttribute("aria-hidden","true");
+ if(holder&&!holder.querySelector(".image-fallback")){
+  const fallback=document.createElement("span");fallback.className="image-fallback";fallback.setAttribute("aria-hidden","true");
+  fallback.textContent=logoInitials[label]||label.split(" ").map(part=>part[0]||"").join("").slice(0,3).toUpperCase();
+  if(fallback.textContent)holder.insertBefore(fallback,img.nextSibling);
+ }
+}));
+document.getElementById("year").textContent=new Date().getFullYear();
+const progress=document.getElementById("progress");
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"}
+addEventListener("scroll",updateProgress,{passive:true});updateProgress();
+document.documentElement.classList.add("js");
+const revealTargets=[...document.querySelectorAll(".reveal")];
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");observer.unobserve(e.target)}}),{threshold:.01,rootMargin:"0px 0px 140px 0px"});
+ revealTargets.forEach(el=>observer.observe(el));
+}else{revealTargets.forEach(el=>el.classList.add("in"));}
+const navSections=[...document.querySelectorAll("main section[id],.experience-band[id]")];
+if("IntersectionObserver" in window){
+ const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){nav.querySelectorAll('a[href^="#"]').forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-35% 0px -55% 0px"});
+ navSections.forEach(s=>navObserver.observe(s));
+}
+</script>
+</body>
+</html>
